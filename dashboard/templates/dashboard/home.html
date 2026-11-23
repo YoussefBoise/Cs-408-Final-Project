@@ -3,32 +3,179 @@
 
 {% block content %}
 
-<h1>Dashboard</h1>
-<p>Welcome to your Food Trailer Management System.</p>
+<h1 class="mb-3">Business Dashboard</h1>
+<p class="text-muted">
+    Upcoming events, deadlines, inventory, and business activity.
+</p>
 
-<div class="row mt-4 g-3">
+<!-- Financial Summary Cards -->
+<div class="row g-3 mb-4">
 
     <div class="col-md-4">
-        <div class="card h-100 p-3">
-            <h4>Menu</h4>
-            <p>Manage food and drinks.</p>
+        <div class="card border-success h-100">
+            <div class="card-body">
+                <h5>Revenue</h5>
+                <h2 class="text-success">
+                    ${{ totals.revenue|floatformat:2 }}
+                </h2>
+            </div>
         </div>
     </div>
 
     <div class="col-md-4">
-        <div class="card h-100 p-3">
-            <h4>Inventory</h4>
-            <p>Track ingredients and supplies.</p>
+        <div class="card border-danger h-100">
+            <div class="card-body">
+                <h5>Expenses</h5>
+                <h2 class="text-danger">
+                    ${{ totals.expenses|floatformat:2 }}
+                </h2>
+            </div>
         </div>
     </div>
 
     <div class="col-md-4">
-        <div class="card h-100 p-3">
-            <h4>Events</h4>
-            <p>Manage upcoming events.</p>
+        <div class="card border-primary h-100">
+            <div class="card-body">
+                <h5>Estimated Profit</h5>
+                <h2>
+                    ${{ totals.profit|floatformat:2 }}
+                </h2>
+            </div>
         </div>
     </div>
 
+</div>
+
+<div class="row g-4">
+
+    <!-- Upcoming Events -->
+    <div class="col-lg-6">
+        <div class="card h-100">
+            <div class="card-body">
+                <h4>Upcoming Events</h4>
+
+                <ul class="list-group list-group-flush">
+                    {% for event in upcoming_events %}
+                    <li class="list-group-item">
+                        <a href="{% url 'event_detail' event.pk %}">
+                            {{ event.name }}
+                        </a>
+                        — {{ event.event_date|date:"N j, Y" }}
+                    </li>
+                    {% empty %}
+                    <li class="list-group-item text-muted">
+                        No upcoming events.
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Application Deadlines -->
+    <div class="col-lg-6">
+        <div class="card h-100">
+            <div class="card-body">
+                <h4>Application Deadlines</h4>
+
+                <ul class="list-group list-group-flush">
+                    {% for event in application_deadlines %}
+                    <li class="list-group-item">
+                        <a href="{% url 'event_detail' event.pk %}">
+                            {{ event.name }}
+                        </a>
+                        — {{ event.application_deadline|date:"N j, Y" }}
+                    </li>
+                    {% empty %}
+                    <li class="list-group-item text-muted">
+                        No outstanding upcoming deadlines.
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Low Inventory -->
+    <div class="col-lg-6">
+        <div class="card h-100">
+            <div class="card-body">
+                <h4>Low Inventory</h4>
+
+                <ul class="list-group list-group-flush">
+                    {% for item in low_stock_items %}
+                    <li class="list-group-item">
+                        {{ item.name }}
+                        — {{ item.quantity }} {{ item.unit }}
+                        (threshold: {{ item.low_stock_amount }})
+                    </li>
+                    {% empty %}
+                    <li class="list-group-item text-muted">
+                        No low-stock items.
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Sales -->
+    <div class="col-lg-6">
+        <div class="card h-100">
+            <div class="card-body">
+                <h4>Recent Sales</h4>
+
+                <ul class="list-group list-group-flush">
+                    {% for sale in recent_sales %}
+                    <li class="list-group-item">
+                        {{ sale.sale_date|date:"N j, Y" }}
+                        — {{ sale.menu_item.name }}
+                        ({{ sale.quantity }} × ${{ sale.unit_price }})
+                    </li>
+                    {% empty %}
+                    <li class="list-group-item text-muted">
+                        No sales recorded.
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Expenses -->
+    <div class="col-lg-6">
+        <div class="card h-100">
+            <div class="card-body">
+                <h4>Recent Expenses</h4>
+
+                <ul class="list-group list-group-flush">
+                    {% for expense in recent_expenses %}
+                    <li class="list-group-item">
+                        {{ expense.date|date:"N j, Y" }}
+                        — {{ expense.description }}
+                        (${{ expense.amount }})
+                    </li>
+                    {% empty %}
+                    <li class="list-group-item text-muted">
+                        No expenses recorded.
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<div class="mt-4">
+    <a href="{% url 'search' %}" class="btn btn-primary">
+        Search Records
+    </a>
+
+    <a href="{% url 'financial_summary' %}"
+       class="btn btn-outline-secondary">
+        Full Financial Summary
+    </a>
 </div>
 
 {% endblock %}

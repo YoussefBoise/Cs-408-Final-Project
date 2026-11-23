@@ -1,0 +1,276 @@
+
+{% extends "dashboard/base.html" %}
+
+{% block content %}
+
+<h1>Search Records</h1>
+
+<p class="text-muted">
+    Choose a record type, enter at least one filter, then search.
+</p>
+
+<!-- Validation Errors -->
+{% for error in errors %}
+<div class="alert alert-danger" role="alert">
+    {{ error }}
+</div>
+{% endfor %}
+
+<!-- Search Form -->
+<form method="get" class="card card-body mb-4">
+
+    <div class="row g-3">
+
+        <!-- Record Type -->
+        <div class="col-md-4">
+            <label for="type" class="form-label">
+                Record Type
+            </label>
+
+            <select id="type" name="type"
+                    class="form-select" required>
+
+                <option value="">Select</option>
+
+                <option value="events"
+                    {% if search_type == "events" %}selected{% endif %}>
+                    Events
+                </option>
+
+                <option value="menu"
+                    {% if search_type == "menu" %}selected{% endif %}>
+                    Menu
+                </option>
+
+                <option value="inventory"
+                    {% if search_type == "inventory" %}selected{% endif %}>
+                    Inventory
+                </option>
+
+                <option value="expenses"
+                    {% if search_type == "expenses" %}selected{% endif %}>
+                    Expenses
+                </option>
+
+            </select>
+        </div>
+
+        <!-- Keyword -->
+        <div class="col-md-4">
+            <label for="q" class="form-label">
+                Keyword / Name
+            </label>
+
+            <input
+                type="text"
+                class="form-control"
+                id="q"
+                name="q"
+                value="{{ filters.q }}"
+                placeholder="Name, location, or description"
+            >
+        </div>
+
+        <!-- Category -->
+        <div class="col-md-4">
+            <label for="category" class="form-label">
+                Category (Menu, Inventory, Expenses)
+            </label>
+
+            <input
+                type="text"
+                class="form-control"
+                id="category"
+                name="category"
+                value="{{ filters.category }}"
+            >
+        </div>
+
+        <!-- Application Status -->
+        <div class="col-md-4">
+            <label for="status" class="form-label">
+                Event Application Status
+            </label>
+
+            <select
+                name="status"
+                id="status"
+                class="form-select"
+            >
+                <option value="">Any Status</option>
+
+                {% for value, label in status_choices %}
+                <option value="{{ value }}"
+                    {% if filters.status == value %}selected{% endif %}>
+                    {{ label }}
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <!-- Event / Expense Date From -->
+        <div class="col-md-4">
+            <label for="date_from" class="form-label">
+                Event / Expense Date From
+            </label>
+
+            <input
+                type="date"
+                class="form-control"
+                id="date_from"
+                name="date_from"
+                value="{{ filters.date_from }}"
+            >
+        </div>
+
+        <!-- Event / Expense Date To -->
+        <div class="col-md-4">
+            <label for="date_to" class="form-label">
+                Event / Expense Date To
+            </label>
+
+            <input
+                type="date"
+                class="form-control"
+                id="date_to"
+                name="date_to"
+                value="{{ filters.date_to }}"
+            >
+        </div>
+
+        <!-- Application Deadline From -->
+        <div class="col-md-4">
+            <label for="deadline_from" class="form-label">
+                Application Deadline From
+            </label>
+
+            <input
+                type="date"
+                class="form-control"
+                id="deadline_from"
+                name="deadline_from"
+                value="{{ filters.deadline_from }}"
+            >
+        </div>
+
+        <!-- Application Deadline To -->
+        <div class="col-md-4">
+            <label for="deadline_to" class="form-label">
+                Application Deadline To
+            </label>
+
+            <input
+                type="date"
+                class="form-control"
+                id="deadline_to"
+                name="deadline_to"
+                value="{{ filters.deadline_to }}"
+            >
+        </div>
+
+        <!-- Search Button -->
+        <div class="col-md-4 d-flex align-items-end">
+            <button type="submit"
+                    class="btn btn-primary w-100">
+                Search
+            </button>
+        </div>
+
+    </div>
+
+    <p class="small text-muted mt-3 mb-0">
+        Only relevant filters are applied.
+        Maximum 100 results.
+    </p>
+
+</form>
+
+<!-- Search Results -->
+{% if submitted and not errors %}
+
+<h3>Results ({{ results|length }})</h3>
+
+<div class="table-responsive">
+
+    <table class="table table-striped">
+
+        <thead>
+            <tr>
+                <th>Record</th>
+                <th>Category / Status</th>
+                <th>Date</th>
+                <th>Details</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            {% for item in results %}
+
+            <tr>
+
+                {% if search_type == "events" %}
+
+                    <td>
+                        <a href="{% url 'event_detail' item.pk %}">
+                            {{ item.name }}
+                        </a>
+                    </td>
+                    <td>{{ item.application_status }}</td>
+                    <td>
+                        {{ item.event_date|date:"N j, Y"|default:"TBD" }}
+                    </td>
+                    <td>{{ item.location }}</td>
+
+                {% elif search_type == "menu" %}
+
+                    <td>
+                        <a href="{% url 'menu_detail' item.pk %}">
+                            {{ item.name }}
+                        </a>
+                    </td>
+                    <td>{{ item.category }}</td>
+                    <td>—</td>
+                    <td>${{ item.price }}</td>
+
+                {% elif search_type == "inventory" %}
+
+                    <td>{{ item.name }}</td>
+                    <td>{{ item.category }}</td>
+                    <td>—</td>
+                    <td>
+                        {{ item.quantity }} {{ item.unit }}
+                    </td>
+
+                {% elif search_type == "expenses" %}
+
+                    <td>{{ item.description }}</td>
+                    <td>{{ item.category }}</td>
+                    <td>
+                        {{ item.date|date:"N j, Y" }}
+                    </td>
+                    <td>${{ item.amount }}</td>
+
+                {% endif %}
+
+            </tr>
+
+            {% empty %}
+
+            <tr>
+                <td colspan="4" class="text-muted text-center">
+                    No matching records found.
+                </td>
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+{% endif %}
+
+{% endblock %}
