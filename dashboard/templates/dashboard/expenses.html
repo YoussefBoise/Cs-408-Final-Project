@@ -2,62 +2,134 @@
 {% extends "dashboard/base.html" %}
 
 {% block content %}
-<div class="d-flex justify-content-between align-items-center mb-4">
-    <h1>Expense Management</h1>
-    <a href="{% url 'expense_create' %}" class="btn btn-success">
+
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+    <div>
+        <h1 class="mb-2">Expense Management</h1>
+        <p class="text-muted mb-0">
+            Track ingredients, supplies, fees,
+            and other business expenses.
+        </p>
+    </div>
+
+    <a href="{% url 'expense_create' %}"
+       class="btn btn-primary">
         + Add Expense
     </a>
 </div>
 
 <div class="card">
     <div class="card-body">
+
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h2 class="h5 mb-0">Recorded Expenses</h2>
+
+            <span class="badge bg-secondary">
+                {{ expenses|length }} Expenses
+            </span>
+        </div>
+
         <div class="table-responsive">
-            <table class="table table-striped align-middle">
-                <thead>
+            <table class="table table-hover align-middle">
+
+                <thead class="table-light">
                     <tr>
-                        <th>Date</th>
-                        <th>Store / Vendor</th>
-                        <th>Item / Description</th>
-                        <th>Category</th>
-                        <th>Quantity</th>
-                        <th>Total Cost</th>
-                        <th>Event</th>
-                        <th>Actions</th>
+                        <th scope="col">Date</th>
+                        <th scope="col">Store / Vendor</th>
+                        <th scope="col">Description</th>
+                        <th scope="col">Category</th>
+                        <th scope="col">Quantity</th>
+                        <th scope="col">Total Cost</th>
+                        <th scope="col">Event</th>
+                        <th scope="col">Actions</th>
                     </tr>
                 </thead>
+
                 <tbody>
                     {% for expense in expenses %}
                     <tr>
-                        <td>{{ expense.date }}</td>
-                        <td>{{ expense.store|default:"—" }}</td>
-                        <td>{{ expense.description }}</td>
-                        <td>{{ expense.get_category_display }}</td>
-                        <td>{{ expense.quantity }}</td>
-                        <td>${{ expense.amount|floatformat:2 }}</td>
-                        <td>{{ expense.event|default:"None" }}</td>
                         <td>
-                            <div class="d-flex gap-1">
+                            {{ expense.date|date:"M d, Y" }}
+                        </td>
+
+                        <td>
+                            {{ expense.store|default:"—" }}
+                        </td>
+
+                        <td class="fw-semibold">
+                            {{ expense.description }}
+                        </td>
+
+                        <td>
+                            <span class="badge bg-light text-dark border">
+                                {{ expense.get_category_display }}
+                            </span>
+                        </td>
+
+                        <td>
+                            {{ expense.quantity|floatformat:2 }}
+                        </td>
+
+                        <td class="fw-semibold">
+                            ${{ expense.amount|floatformat:2 }}
+                        </td>
+
+                        <td>
+                            {% if expense.event %}
+                                <a href="{% url 'event_detail' expense.event.pk %}"
+                                   class="text-decoration-none">
+                                    {{ expense.event.name }}
+                                </a>
+                            {% else %}
+                                <span class="text-muted">
+                                    None
+                                </span>
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            <div class="d-flex gap-2">
                                 <a href="{% url 'expense_edit' expense.pk %}"
-                                   class="btn btn-sm btn-primary">
+                                   class="btn btn-sm btn-outline-primary">
                                     Edit
                                 </a>
+
                                 <a href="{% url 'expense_delete' expense.pk %}"
-                                   class="btn btn-sm btn-danger">
+                                   class="btn btn-sm btn-outline-danger">
                                     Delete
                                 </a>
                             </div>
                         </td>
                     </tr>
+
                     {% empty %}
                     <tr>
-                        <td colspan="8" class="text-center">
-                            No expenses recorded yet.
+                        <td colspan="8"
+                            class="text-center py-5">
+
+                            <h3 class="h5">
+                                No Expenses Recorded
+                            </h3>
+
+                            <p class="text-muted">
+                                Add your first expense to begin
+                                tracking business costs.
+                            </p>
+
+                            <a href="{% url 'expense_create' %}"
+                               class="btn btn-primary">
+                                Add Expense
+                            </a>
+
                         </td>
                     </tr>
                     {% endfor %}
                 </tbody>
+
             </table>
         </div>
+
     </div>
 </div>
+
 {% endblock %}

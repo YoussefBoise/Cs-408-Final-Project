@@ -3,23 +3,45 @@
 
 {% block content %}
 
-<div class="d-flex justify-content-between align-items-center mb-4">
-    <h1>Financial Summary</h1>
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+    <div>
+        <h1 class="mb-2">Financial Summary</h1>
+        <p class="text-muted mb-0">
+            Review revenue, expenses, and estimated profit
+            for your business and individual events.
+        </p>
+    </div>
+
+    <a href="{% url 'home' %}"
+       class="btn btn-outline-secondary">
+        Back to Dashboard
+    </a>
 </div>
 
-<!-- Select business-wide or event-specific results -->
+<!-- Event Selection -->
 <div class="card mb-4">
     <div class="card-body">
-        <form method="get" class="row g-3 align-items-end">
+
+        <h2 class="h5 mb-3">
+            Select Financial Report
+        </h2>
+
+        <form method="get"
+              class="row g-3 align-items-end">
 
             <div class="col-md-8">
-                <label for="event" class="form-label">
+                <label for="event"
+                       class="form-label">
                     View Finances For
                 </label>
 
-                <select name="event" id="event"
+                <select name="event"
+                        id="event"
                         class="form-select">
-                    <option value="">Entire Business</option>
+
+                    <option value="">
+                        Entire Business
+                    </option>
 
                     {% for event in events %}
                     <option value="{{ event.pk }}"
@@ -27,6 +49,7 @@
                         {{ event.name }} - {{ event.event_date }}
                     </option>
                     {% endfor %}
+
                 </select>
             </div>
 
@@ -41,94 +64,142 @@
     </div>
 </div>
 
-<h3 class="mb-3">
-    {% if selected_event %}
-        {{ selected_event.name }}
-    {% else %}
-        Entire Business
-    {% endif %}
-</h3>
+<!-- Report Title -->
+<div class="mb-3">
+    <h2 class="h4 mb-1">
 
-<!-- Financial totals -->
-<div class="row g-4 mb-5">
+        {% if selected_event %}
+            {{ selected_event.name }}
+        {% else %}
+            Entire Business
+        {% endif %}
 
+    </h2>
+
+    <p class="text-muted mb-0">
+        Financial overview based on recorded transactions.
+    </p>
+</div>
+
+<!-- Financial Summary Cards -->
+<div class="row g-3 mb-5">
+
+    <!-- Revenue -->
     <div class="col-md-4">
         <div class="card h-100 border-success">
             <div class="card-body">
-                <h5 class="text-muted">Total Revenue</h5>
-                <h2 class="text-success">
+
+                <p class="text-muted fw-semibold mb-2">
+                    Total Revenue
+                </p>
+
+                <h3 class="text-success mb-0">
                     ${{ totals.revenue|floatformat:2 }}
-                </h2>
+                </h3>
+
+                <p class="small text-muted mt-2 mb-0">
+                    Revenue from recorded sales
+                </p>
+
             </div>
         </div>
     </div>
 
+    <!-- Expenses -->
     <div class="col-md-4">
         <div class="card h-100 border-danger">
             <div class="card-body">
-                <h5 class="text-muted">Total Expenses</h5>
-                <h2 class="text-danger">
+
+                <p class="text-muted fw-semibold mb-2">
+                    Total Expenses
+                </p>
+
+                <h3 class="text-danger mb-0">
                     ${{ totals.expenses|floatformat:2 }}
-                </h2>
+                </h3>
+
+                <p class="small text-muted mt-2 mb-0">
+                    Total recorded business expenses
+                </p>
+
             </div>
         </div>
     </div>
 
+    <!-- Profit -->
     <div class="col-md-4">
         <div class="card h-100 border-primary">
             <div class="card-body">
-                <h5 class="text-muted">Estimated Profit</h5>
 
-                <h2 class="{% if totals.profit < 0 %}text-danger{% else %}text-primary{% endif %}">
+                <p class="text-muted fw-semibold mb-2">
+                    Estimated Profit
+                </p>
+
+                <h3 class="mb-0 {% if totals.profit < 0 %}text-danger{% else %}text-success{% endif %}">
                     ${{ totals.profit|floatformat:2 }}
-                </h2>
+                </h3>
+
+                <p class="small text-muted mt-2 mb-0">
+                    Revenue minus recorded expenses
+                </p>
+
             </div>
         </div>
     </div>
 
 </div>
 
-<!-- Breakdown of all events -->
-<h3 class="mb-3">Financial Results by Event</h3>
-
+<!-- Event Financial Breakdown -->
 <div class="card">
     <div class="card-body">
 
-        <div class="table-responsive">
-            <table class="table table-striped align-middle">
+        <h2 class="h5 mb-3">
+            Financial Results by Event
+        </h2>
 
-                <thead>
+        <div class="table-responsive">
+
+            <table class="table table-hover align-middle">
+
+                <thead class="table-light">
                     <tr>
-                        <th>Event</th>
-                        <th>Revenue</th>
-                        <th>Expenses</th>
-                        <th>Estimated Profit</th>
-                        <th>Details</th>
+                        <th scope="col">Event</th>
+                        <th scope="col">Revenue</th>
+                        <th scope="col">Expenses</th>
+                        <th scope="col">Estimated Profit</th>
+                        <th scope="col">Details</th>
                     </tr>
                 </thead>
 
                 <tbody>
                     {% for row in event_summaries %}
-                    <tr>
-                        <td>{{ row.event.name }}</td>
 
-                        <td>
+                    <tr>
+                        <td class="fw-semibold">
+                            {{ row.event.name }}
+                        </td>
+
+                        <td class="text-success">
                             ${{ row.revenue|floatformat:2 }}
                         </td>
 
-                        <td>
+                        <td class="text-danger">
                             ${{ row.expenses|floatformat:2 }}
                         </td>
 
                         <td>
                             {% if row.profit < 0 %}
-                                <span class="text-danger">
+
+                                <span class="fw-semibold text-danger">
                                     ${{ row.profit|floatformat:2 }}
                                 </span>
+
                             {% else %}
-                                <span class="text-success">
+
+                                <span class="fw-semibold text-success">
                                     ${{ row.profit|floatformat:2 }}
                                 </span>
+
                             {% endif %}
                         </td>
 
@@ -142,8 +213,18 @@
 
                     {% empty %}
                     <tr>
-                        <td colspan="5" class="text-center">
-                            No events recorded yet.
+                        <td colspan="5"
+                            class="text-center py-5">
+
+                            <h3 class="h5">
+                                No Events Recorded
+                            </h3>
+
+                            <p class="text-muted mb-0">
+                                Add events and record sales
+                                to see event financial results.
+                            </p>
+
                         </td>
                     </tr>
                     {% endfor %}
@@ -151,10 +232,13 @@
 
             </table>
         </div>
+
     </div>
 </div>
 
-<div class="mt-4 d-flex gap-2">
+<!-- Navigation -->
+<div class="d-flex flex-wrap gap-2 mt-4">
+
     <a href="{% url 'sale_list' %}"
        class="btn btn-outline-primary">
         Manage Sales
@@ -164,9 +248,10 @@
        class="btn btn-outline-secondary">
         Manage Expenses
     </a>
+
 </div>
 
-<p class="text-muted mt-3">
+<p class="text-muted small mt-4">
     Estimated profit is calculated from recorded sales
     minus recorded expenses. Transactions without an
     assigned event are included in business-wide totals,
