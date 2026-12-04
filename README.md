@@ -471,3 +471,31 @@ CS 408 – Full Stack Web Development
 Boise State University
 
 Fall 2026
+
+
+## Aladdin's BMS – CS 471 Portfolio Project
+
+Aladdin's BMS expands my original Food Trailer Management System into business management software for multiple businesses.
+
+### Development Roadmap
+
+- Checkpoint 8: GitHub workflow and project organization
+- Checkpoint 9: Authentication and business accounts
+- Checkpoint 10: Payment methods and customer support
+- Checkpoint 11: Employee management and payroll
+- Checkpoint 12: Financial charts and expense reports
+- Checkpoint 13: Automated testing and CI/CD
+- Checkpoint 14: Docker, database backups, and security
+- Checkpoint 15: Monitoring, accessibility, and extra credit
+- Checkpoint 16: Final testing and portfolio presentation
+
+### Development Workflow
+
+Each checkpoint is tracked using GitHub Issues.
+Changes are developed on feature branches and submitted through pull requests before merging into main.
+
+### Current Status
+
+Checkpoints 1–7 are complete.
+Checkpoint 8 is in progress.
+Checkpoints 9–16 are planned.
