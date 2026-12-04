@@ -472,18 +472,30 @@ Boise State University
 
 Fall 2026
 
-## Description
-Updated project documentation and established the development workflow for Aladdin's BMS.
 
-## Related Issue
-Refs #2
+## Aladdin's BMS – CS 471 Portfolio Project
 
-## Changes
-- Updated README with the development roadmap
-- Established feature branch workflow
-- Added GitHub Issues for project checkpoints
-- Added pull request template
+Aladdin's BMS expands my original Food Trailer Management System into business management software for multiple businesses.
 
-## Testing
-- [ ] Run Django automated tests
-- [ ] Review documentation changes
+### Development Roadmap
+
+- Checkpoint 8: GitHub workflow and project organization
+- Checkpoint 9: Authentication and business accounts
+- Checkpoint 10: Payment methods and customer support
+- Checkpoint 11: Employee management and payroll
+- Checkpoint 12: Financial charts and expense reports
+- Checkpoint 13: Automated testing and CI/CD
+- Checkpoint 14: Docker, database backups, and security
+- Checkpoint 15: Monitoring, accessibility, and extra credit
+- Checkpoint 16: Final testing and portfolio presentation
+
+### Development Workflow
+
+Each checkpoint is tracked using GitHub Issues.
+Changes are developed on feature branches and submitted through pull requests before merging into main.
+
+### Current Status
+
+Checkpoints 1–7 are complete.
+Checkpoint 8 is in progress.
+Checkpoints 9–16 are planned.
