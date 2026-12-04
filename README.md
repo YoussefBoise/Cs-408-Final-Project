@@ -471,3 +471,19 @@ CS 408 – Full Stack Web Development
 Boise State University
 
 Fall 2026
+
+## Description
+Updated project documentation and established the development workflow for Aladdin's BMS.
+
+## Related Issue
+Refs #2
+
+## Changes
+- Updated README with the development roadmap
+- Established feature branch workflow
+- Added GitHub Issues for project checkpoints
+- Added pull request template
+
+## Testing
+- [ ] Run Django automated tests
+- [ ] Review documentation changes
