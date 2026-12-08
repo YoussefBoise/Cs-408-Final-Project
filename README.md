@@ -552,3 +552,46 @@ Only assign records when they all belong to the selected business.
 
 Do not deploy until authorization, data isolation, migrations,
 and production security settings have been verified.
+
+## Checkpoint 10 – Payment Methods and Customer Support
+
+### Payment Tracking
+
+Sales support:
+- Cash
+- Venmo
+- Square
+- Other
+
+Square payments are recorded manually; the application
+does not process payments.
+
+Existing sales retain their data and receive the payment
+method "Unspecified (legacy)" until updated.
+
+### Consultation and Quotes
+
+Visitors can submit consultation and pricing quote requests
+without an account.
+
+Requests are saved to the database and reviewed in Django Admin.
+Email notifications are not yet automated.
+
+### Help Chat
+
+A basic FAQ chat is available on the website.
+
+It answers preset questions about payments, accounts,
+permissions, and consultations. It is not a live chat
+or AI assistant.
+
+### Support Contact
+
+Set APP_SUPPORT_EMAIL in the environment to display
+a public support email on the login and request pages.
+
+### Testing
+
+    python manage.py check
+    python manage.py test
+    python manage.py makemigrations --check

@@ -278,6 +278,7 @@ class Checkpoint9Tests(TestCase):
                 "quantity": "2",
                 "unit_price": "8.00",
                 "sale_date": str(timezone.localdate()),
+                "payment_method": "cash",
             },
         )
 
