@@ -1,8 +1,18 @@
-
 from django.db import models
 
+class BusinessOwnedModel(models.Model):
+    business = models.ForeignKey(
+        "accounts.BusinessProfile",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="+",
+    )
 
-class MenuItem(models.Model):
+    class Meta:
+        abstract = True
+
+class MenuItem(BusinessOwnedModel):
     name = models.CharField(max_length=100)
     category = models.CharField(max_length=50)
     description = models.TextField(blank=True)
@@ -13,7 +23,7 @@ class MenuItem(models.Model):
         return self.name
 
 
-class InventoryItem(models.Model):
+class InventoryItem(BusinessOwnedModel):
     name = models.CharField(max_length=100)
     category = models.CharField(max_length=50)
     quantity = models.DecimalField(max_digits=10, decimal_places=2)
@@ -26,7 +36,7 @@ class InventoryItem(models.Model):
         return self.quantity <= self.low_stock_amount
 
 
-class Event(models.Model):
+class Event(BusinessOwnedModel):
     STATUS_CHOICES = [
         ('Not Applied', 'Not Applied'),
         ('Applied', 'Applied'),
@@ -50,9 +60,9 @@ class Event(models.Model):
     def __str__(self):
         return self.name
 
+from django.db import models
 
-
-class Sale(models.Model):
+class Sale(BusinessOwnedModel):
     event = models.ForeignKey(
         Event,
         on_delete=models.SET_NULL,
@@ -69,7 +79,7 @@ class Sale(models.Model):
 
 
 
-class Expense(models.Model):
+class Expense(BusinessOwnedModel):
     CATEGORY_CHOICES = [
         ("Ingredients", "Food / Ingredients"),
         ("Event Fee", "Event Fee"),

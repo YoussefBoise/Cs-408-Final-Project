@@ -251,7 +251,81 @@
             </div>
         </div>
     </nav>
+<!-- Account and Business Controls -->
+<div class="bg-white border-bottom py-2">
+    <div class="container-xl d-flex flex-wrap
+                justify-content-end align-items-center gap-3">
 
+        {% if request.user.is_authenticated %}
+
+            <span class="small">
+                Signed in as <strong>{{ request.user.username }}</strong>
+            </span>
+
+            {% if active_membership %}
+
+                <span class="small fw-semibold">
+                    {{ active_membership.business.name }}
+                </span>
+
+                {% if active_membership.role == "owner" %}
+                    <a href="{% url 'business_settings' %}">
+                        Business Settings
+                    </a>
+
+                    <a href="{% url 'team' %}">
+                        Team
+                    </a>
+                {% endif %}
+
+                {% if available_memberships.count > 1 %}
+                    <form method="POST"
+                          action="{% url 'switch_business' %}"
+                          class="d-flex gap-2">
+
+                        {% csrf_token %}
+
+                        <select name="business_id"
+                                class="form-select form-select-sm"
+                                aria-label="Select business">
+
+                            {% for member in available_memberships %}
+                                <option value="{{ member.business_id }}"
+                                    {% if member.business_id == active_membership.business_id %}selected{% endif %}>
+                                    {{ member.business.name }}
+                                    ({{ member.get_role_display }})
+                                </option>
+                            {% endfor %}
+
+                        </select>
+
+                        <button type="submit"
+                                class="btn btn-outline-primary btn-sm">
+                            Switch
+                        </button>
+                    </form>
+                {% endif %}
+
+            {% endif %}
+
+            <form method="POST" action="{% url 'logout' %}">
+                {% csrf_token %}
+
+                <button type="submit"
+                        class="btn btn-outline-secondary btn-sm">
+                    Log Out
+                </button>
+            </form>
+
+        {% else %}
+
+            <a href="{% url 'login' %}">Log In</a>
+            <a href="{% url 'register' %}">Register Business</a>
+
+        {% endif %}
+
+    </div>
+</div>
     <!-- Main Content -->
     <main id="main-content"
           class="container-xl page-content py-4 py-lg-5 flex-grow-1">

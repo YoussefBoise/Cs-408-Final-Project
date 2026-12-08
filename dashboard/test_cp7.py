@@ -3,7 +3,7 @@
 
 from decimal import Decimal
 
-from django.test import TestCase
+from accounts.testing import BusinessTestCase as TestCase
 from django.urls import reverse
 
 from .models import MenuItem
@@ -108,12 +108,14 @@ class Checkpoint7Tests(TestCase):
 
     def test_search_category_filters_menu(self):
         MenuItem.objects.create(
+            business=self.business,
             name="Funnel Cake",
             category="Dessert",
             price=Decimal("8.00"),
         )
 
         MenuItem.objects.create(
+            business=self.business,
             name="Corn Dog",
             category="Food",
             price=Decimal("6.00"),
