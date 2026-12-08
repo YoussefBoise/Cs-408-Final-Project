@@ -3,7 +3,7 @@
 
 from decimal import Decimal
 
-from django.test import TestCase
+from accounts.testing import BusinessTestCase as TestCase
 from django.urls import reverse
 from django.utils import timezone
 
@@ -13,9 +13,11 @@ from .models import Event, MenuItem, InventoryItem, Sale, Expense
 class DashboardCheckpoint6Tests(TestCase):
 
     def setUp(self):
+        super().setUp()
         today = timezone.localdate()
 
         self.event = Event.objects.create(
+            business=self.business,
             name="Boise Summer Market",
             location="Boise",
             event_date=today,
@@ -24,12 +26,14 @@ class DashboardCheckpoint6Tests(TestCase):
         )
 
         self.item = MenuItem.objects.create(
+            business=self.business,
             name="Corn Dog",
             category="Food",
             price=Decimal("6.00")
         )
 
         InventoryItem.objects.create(
+            business=self.business,
             name="Flour",
             category="Ingredients",
             quantity=Decimal("1"),
@@ -39,6 +43,7 @@ class DashboardCheckpoint6Tests(TestCase):
         )
 
         Sale.objects.create(
+            business=self.business,
             event=self.event,
             menu_item=self.item,
             quantity=2,
@@ -47,6 +52,7 @@ class DashboardCheckpoint6Tests(TestCase):
         )
 
         Expense.objects.create(
+            business=self.business,
             event=self.event,
             description="Propane",
             category="Fuel",

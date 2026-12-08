@@ -499,3 +499,56 @@ Changes are developed on feature branches and submitted through pull requests be
 Checkpoints 1–7 are complete.
 Checkpoint 8 is in progress.
 Checkpoints 9–16 are planned.
+
+## Checkpoint 9 – Business Authentication
+
+Aladdin's BMS now supports business accounts and role-based access.
+
+### Features
+
+- Secure user registration, login, and logout
+- Business registration and setup
+- Business profile and settings management
+- Owner, Manager, and Employee roles
+- Business-specific menu, inventory, events, sales, and expenses
+- Restricted financial reports
+- Team membership management
+- Automated authentication and data-isolation testing
+
+### Permissions
+
+| Feature | Owner | Manager | Employee |
+|---|---|---|---|
+| View menu and inventory | Yes | Yes | Yes |
+| Manage menu and inventory | Yes | Yes | No |
+| View events | Yes | Yes | Yes |
+| Manage events | Yes | Yes | No |
+| Manage sales and expenses | Yes | Yes | No |
+| View financial reports | Yes | Yes | No |
+| Edit business settings | Yes | No | No |
+| Manage team members | Yes | No | No |
+
+### Existing Data
+
+Records created before Checkpoint 9 are retained but initially
+unassigned to a business.
+
+Preview the records before assigning them:
+
+    python manage.py assign_legacy_business --username YOUR_USERNAME
+
+After verifying the business and record counts, back up the
+database and assign the records:
+
+    python manage.py assign_legacy_business --username YOUR_USERNAME --apply
+
+Only assign records when they all belong to the selected business.
+
+### Tests
+
+    python manage.py check
+    python manage.py test
+    python manage.py makemigrations --check
+
+Do not deploy until authorization, data isolation, migrations,
+and production security settings have been verified.

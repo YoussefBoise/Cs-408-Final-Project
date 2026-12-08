@@ -1,4 +1,3 @@
-
 from decimal import Decimal
 
 from django.db.models import DecimalField, F, Sum
@@ -6,17 +5,21 @@ from django.db.models import DecimalField, F, Sum
 from .models import Sale, Expense
 
 
-def calculate_finances(event=None):
+def calculate_finances(event=None, *, business):
     """
-    Calculate revenue, expenses, and estimated profit.
+    Calculate revenue, expenses, and profit
+    for the specified business only.
+    """
 
-    When event is None, use records from the entire business.
-    Otherwise, calculate totals only for the selected event.
-    """
-    sales = Sale.objects.all()
-    expenses = Expense.objects.all()
+    sales = Sale.objects.filter(business=business)
+    expenses = Expense.objects.filter(business=business)
 
     if event is not None:
+        if event.business_id != business.pk:
+            raise ValueError(
+                "Event does not belong to this business."
+            )
+
         sales = sales.filter(event=event)
         expenses = expenses.filter(event=event)
 
@@ -25,8 +28,8 @@ def calculate_finances(event=None):
             F("quantity") * F("unit_price"),
             output_field=DecimalField(
                 max_digits=18,
-                decimal_places=2
-            )
+                decimal_places=2,
+            ),
         )
     )["total"] or Decimal("0.00")
 

@@ -165,6 +165,7 @@ class EventForm(forms.ModelForm):
 
 
 class SaleForm(forms.ModelForm):
+
     class Meta:
         model = Sale
 
@@ -202,6 +203,16 @@ class SaleForm(forms.ModelForm):
                 format="%Y-%m-%d"
             ),
         }
+    def __init__(self, *args, business=None, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        self.fields["menu_item"].queryset = (
+            MenuItem.objects.filter(business=business)
+        )
+
+        self.fields["event"].queryset = (
+            Event.objects.filter(business=business)
+        )
 
     def clean_quantity(self):
         quantity = self.cleaned_data["quantity"]
@@ -284,6 +295,12 @@ class ExpenseForm(forms.ModelForm):
                 attrs={"class": "form-control", "rows": 3}
             ),
         }
+    def __init__(self, *args, business=None, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        self.fields["event"].queryset = (
+            Event.objects.filter(business=business)
+        )
 
     def clean_quantity(self):
         quantity = self.cleaned_data["quantity"]
