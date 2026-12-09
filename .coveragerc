@@ -1,0 +1,26 @@
+[run]
+branch = True
+source =
+    accounts
+    dashboard
+    support
+
+omit =
+    */migrations/*
+    */tests.py
+    */test_*.py
+    */testing.py
+
+[report]
+show_missing = True
+skip_covered = True
+
+exclude_lines =
+    pragma: no cover
+    if TYPE_CHECKING:
+
+[html]
+directory = htmlcov
+
+[xml]
+output = coverage.xml

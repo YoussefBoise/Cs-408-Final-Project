@@ -1,85 +1,122 @@
+# Aladdin's BMS — Business Management System
 
-
-
-# Food Trailer Management System
+![CI](https://github.com/YoussefBoise/Cs-408-Final-Project/actions/workflows/ci.yml/badge.svg)
 
 ## Project Overview
 
-The Food Trailer Management System is a full-stack web application developed for CS 408 at Boise State University.
+Aladdin's BMS is a full-stack business management application developed using Python, Django, PostgreSQL, HTML, CSS, and Bootstrap.
 
-I created this project to help food truck and food trailer owners manage different parts of their business from one website.
+The project originally began as a Food Trailer Management System for CS 408 at Boise State University. It has since been expanded for the CS 471 Individual Portfolio Project to demonstrate professional software engineering practices.
 
-The application includes menu management, inventory tracking, event planning, sales and expenses, financial calculations, a business dashboard, and conditional search.
+The goal is to provide food truck, food trailer, and small business owners with one centralized platform to manage their operations.
+
+The application supports multiple businesses with separate accounts, role-based access control, and business-specific data.
 
 ## Technology Stack
 
-- Python
+- Python 3.12+
 - Django 6.1.2
 - PostgreSQL
-- SQLite (standalone development)
-- HTML and Django Templates
+- SQLite (local development)
+- HTML5
+- CSS3
 - Bootstrap 5.3.3
+- JavaScript
+- Django Templates
 - Gunicorn
 - Nginx
-- AWS EC2 (Ubuntu Linux)
+- AWS EC2
+- Git and GitHub
 - Django's built-in testing framework
 
-## Features
+Checkpoint 13 also introduces:
+
+- GitHub Actions
+- Coverage.py
+- Ruff
+- PostgreSQL integration testing
+
+## Application Features
 
 ### Business Dashboard
 
-The homepage provides an overview of business activity.
+The dashboard provides an overview of business activity.
 
-It displays:
+Features include:
 
 - Total revenue
 - Total expenses
 - Estimated profit
 - Upcoming events
 - Upcoming application deadlines
-- Low-stock inventory items
+- Low-stock inventory
 - Recent sales
 - Recent expenses
 
 Dashboard information is retrieved from the database.
 
+### Business Accounts and Authentication
+
+The application supports:
+
+- User registration
+- Login and logout
+- Business registration
+- Business profile management
+- Business settings
+- Multiple businesses
+- Business-specific data
+- Role-based permissions
+
+Three user roles are supported:
+
+- Owner
+- Manager
+- Employee
+
+Each role has different permissions.
+
 ### Menu Management
 
-Users can:
+Users with appropriate permissions can:
 
 - Add menu items
-- View menu items and details
-- Edit names, categories, prices, and availability
+- View menu items
+- Edit menu items
+- Set menu prices
+- Manage availability
 - Delete menu items
-- View available and unavailable items
 
-Items associated with existing sales cannot be deleted.
+Items associated with recorded sales cannot be deleted.
 
 ### Inventory Management
 
-Users can:
+Inventory functionality includes:
 
-- Add ingredients and supplies
-- Edit inventory quantities
-- Record measurement units and costs
-- Configure low-stock thresholds
-- Identify low-stock items
-- Delete inventory records
+- Adding ingredients and supplies
+- Tracking quantities
+- Recording measurement units
+- Tracking inventory costs
+- Setting low-stock thresholds
+- Identifying low-stock inventory
+- Editing and deleting inventory records
 
-Items are considered low stock when their quantity is less than or equal to their configured threshold.
+An item is considered low stock when its quantity is less than or equal to its configured threshold.
 
 ### Event Management
 
 Users can:
 
-- Add upcoming events
-- Record event locations and dates
-- Record application deadlines and fees
+- Create events
+- Record event locations
+- Track event dates
+- Record application deadlines
+- Record application fees
 - Update application statuses
 - Add notes
 - Edit and delete events
 
-Supported application statuses include:
+Supported event statuses include:
 
 - Not Applied
 - Applied
@@ -89,15 +126,27 @@ Supported application statuses include:
 
 ### Sales Management
 
-Users can:
+Sales tracking includes:
 
-- Add sales records
-- Associate sales with menu items
-- Associate sales with events when applicable
-- Record quantities and prices
-- Edit and delete sales
+- Recording sales
+- Selecting menu items
+- Recording quantities
+- Recording unit prices
+- Associating sales with events
+- Editing and deleting sales
 
-Revenue is calculated using the quantity sold and the recorded unit price.
+Supported payment methods:
+
+- Cash
+- Venmo
+- Square
+- Other
+
+Square transactions are recorded manually.
+
+Existing sales without a known payment method are labeled "Unspecified (legacy)."
+
+Revenue is calculated using the recorded sale quantity and unit price.
 
 ### Expense Management
 
@@ -106,48 +155,94 @@ Users can:
 - Record business expenses
 - Select expense categories
 - Record stores or vendors
-- Record quantities and total amounts
+- Record quantities
+- Track expense amounts
 - Associate expenses with events
-- Edit and delete expense records
+- Edit and delete expenses
 
-Categories include ingredients, event fees, supplies, fuel, equipment, repairs, permits, and other expenses.
+Expense categories include:
 
-### Financial Summary
+- Ingredients
+- Event Fees
+- Supplies
+- Fuel
+- Equipment
+- Repairs
+- Permits
+- Other
+
+### Financial Reporting
 
 The Financial Summary page calculates:
 
-Total Revenue = Sum of Sale Quantities × Unit Prices
+Total Revenue = Sum of (Sale Quantity × Unit Price)
 
 Estimated Profit = Total Revenue - Total Expenses
 
-Financial reports can be viewed for:
+Reports can be viewed for:
 
 - The entire business
 - Individual events
 
-Sales and expenses without an assigned event are included in business-wide calculations.
+Financial calculations use business-specific records.
 
 ### Conditional Search
 
-The Search page retrieves specific records using filters.
+The application allows users to search records using filters.
 
-Supported searches include:
+Search functionality includes:
 
-- Events by name, location, date, deadline, and application status
+- Events by name, location, date, deadline, and status
 - Menu items by name, description, and category
 - Inventory by name and category
-- Expenses by description, store, category, and date
+- Expenses by description, category, vendor, and date
 
-Searches support multiple relevant filters.
-
-Invalid dates, invalid application statuses, and searches without applicable filters are handled with validation messages.
+Invalid search values are handled with validation messages.
 
 Search results are limited to 100 records.
+
+### Customer Support
+
+Checkpoint 10 introduced customer support functionality.
+
+Features include:
+
+- Consultation request forms
+- Pricing quote request forms
+- Public support pages
+- Support contact information
+- Database storage for submitted requests
+- Django Admin interface for reviewing requests
+
+Requests can be submitted without creating an account.
+
+### Website Help Chat
+
+The website includes a basic automated FAQ helper.
+
+It provides predefined answers about:
+
+- Payment methods
+- Business registration
+- User accounts
+- Permissions
+- Consultations and quotes
+
+The helper is not an AI-powered chatbot or live support service.
 
 ## Project Structure
 
 ```text
 Cs-408-Final-Project/
+|
+|-- accounts/
+|   |-- migrations/
+|   |-- templates/accounts/
+|   |-- access.py
+|   |-- forms.py
+|   |-- models.py
+|   |-- views.py
+|   |-- tests.py
 |
 |-- config/
 |   |-- settings.py
@@ -164,19 +259,42 @@ Cs-408-Final-Project/
 |   |-- tests.py
 |   |-- test_cp6.py
 |   |-- test_cp7.py
+|   |-- test_cp10.py
+|   |-- test_integration.py
+|
+|-- support/
+|   |-- migrations/
+|   |-- templates/support/
+|   |-- models.py
+|   |-- forms.py
+|   |-- views.py
+|   |-- tests.py
 |
 |-- deploy/
 |   |-- setup-ec2.sh
 |   |-- deploy.sh
 |   |-- foodtrailer.service
 |
+|-- docs/
+|   |-- architecture.md
+|
+|-- .github/
+|   |-- workflows/
+|   |   |-- ci.yml
+|   |-- PULL_REQUEST_TEMPLATE.md
+|
+|-- .coveragerc
 |-- .env.example
 |-- .gitignore
 |-- manage.py
+|-- pyproject.toml
 |-- requirements.txt
+|-- requirements-dev.txt
 |-- start.sh
 |-- README.md
 ```
+
+Some engineering files shown above are being added during Checkpoint 13.
 
 ## Local Installation
 
@@ -187,22 +305,15 @@ Cs-408-Final-Project/
 - Python virtual environment support
 - Internet access for installing dependencies
 
-PostgreSQL is optional for standalone local development.
+PostgreSQL is optional for standalone development.
 
 ### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/YoussefBoise/Cs-408-Final-Project.git
+
 cd Cs-408-Final-Project
 ```
-
-To run the submitted Checkpoint 7 version:
-
-```bash
-git checkout cp7
-```
-
-The cp7 tag must exist on GitHub before this command can be used.
 
 ### 2. Start the Application
 
@@ -219,38 +330,33 @@ On Windows Git Bash:
 bash start.sh
 ```
 
-The startup script creates a Python virtual environment, installs Python dependencies, applies migrations, and starts the Django development server.
+The startup script:
 
-When no `.env` file is present, the application uses SQLite for standalone development.
+1. Creates a Python virtual environment.
+2. Installs application dependencies.
+3. Checks the Django configuration.
+4. Applies database migrations.
+5. Starts the development server.
 
-The application is available at:
+Open:
 
 http://127.0.0.1:8000/
 
-Stop the server using Ctrl+C.
+Press Ctrl+C to stop the server.
 
-## PostgreSQL Configuration
+## Database Configuration
 
-The application also supports PostgreSQL for local development and production.
+The application supports SQLite and PostgreSQL.
 
-### 1. Install PostgreSQL
+SQLite can be used for standalone local development.
 
-Install PostgreSQL and create a database and database user.
+PostgreSQL is supported for development and production deployment.
 
-Example database values:
-
-```text
-Database: foodtrailer
-Username: foodtrailer_user
-```
-
-Assign the database user a password and permission to access the database.
-
-### 2. Configure Environment Variables
+### Environment Variables
 
 Copy `.env.example` to `.env`.
 
-Update the file with your PostgreSQL credentials:
+Example configuration:
 
 ```dotenv
 DB_NAME=foodtrailer
@@ -262,260 +368,37 @@ DB_PORT=5432
 DJANGO_SECRET_KEY=your_generated_secret_key
 DJANGO_DEBUG=True
 DJANGO_ALLOWED_HOSTS=127.0.0.1,localhost
+
+APP_SUPPORT_EMAIL=your_support_email@example.com
 ```
 
-Replace the example passwords and secret key with your own values.
+Replace example values with the correct configuration.
 
-Never commit `.env` or private SSH keys to GitHub.
+The `.env` file must not be committed to GitHub.
 
-When `DB_NAME` is configured, Django uses PostgreSQL instead of SQLite.
+If PostgreSQL is configured, Django uses the configured PostgreSQL database.
 
-### 3. Apply Migrations
+### Apply Database Migrations
 
 ```bash
 python manage.py migrate
 ```
 
-Then start the application:
-
-```bash
-python manage.py runserver
-```
-
-## Automated Testing
-
-The project includes automated tests using Django's built-in testing framework.
-
-The tests cover:
-
-- Database models
-- Page loading
-- Menu CRUD operations
-- Inventory CRUD operations
-- Event management
-- Sales and expenses
-- Form validation
-- Low-stock detection
-- Financial calculations
-- Dashboard data
-- Conditional search
-- Invalid search input
-- Shared navigation and form rendering
-
-Run all tests:
-
-```bash
-python manage.py test
-```
-
-Checkpoint 7 local verification: 85 tests passed.
-
-Check the Django configuration:
-
-```bash
-python manage.py check
-```
-
-Check for missing migrations:
+### Verify Migrations
 
 ```bash
 python manage.py makemigrations --check
 ```
 
-## AWS EC2 Deployment
+Database migrations are maintained under version control.
 
-The application is hosted on an Ubuntu AWS EC2 instance using Gunicorn, Nginx, PostgreSQL, and systemd.
+## Authentication and Permissions
 
-Live application:
+Aladdin's BMS uses Django's authentication system.
 
-http://34.221.130.61/
+Business access is managed through business memberships.
 
-### Deployment Scripts
-
-The repository contains three Bash scripts.
-
-#### start.sh
-
-Starts the application for local development.
-
-It creates a virtual environment, installs Python dependencies, applies migrations, and starts the Django development server.
-
-#### deploy/setup-ec2.sh
-
-Handles initial Ubuntu server configuration.
-
-It installs and configures:
-
-- Python and required system packages
-- PostgreSQL packages
-- Nginx
-- Application directories
-- The systemd service
-
-The script configures Nginx to forward requests to Gunicorn.
-
-Initial setup is performed using:
-
-```bash
-sudo bash deploy/setup-ec2.sh
-```
-
-This is normally run once when preparing a new server.
-
-#### deploy/deploy.sh
-
-Deploys application updates to the existing EC2 instance.
-
-It:
-
-1. Runs automated tests.
-2. Transfers application files through SSH.
-3. Installs Python dependencies.
-4. Applies database migrations.
-5. Collects static files.
-6. Restarts Gunicorn through systemd.
-7. Checks the live website.
-
-Run from the project root:
-
-```bash
-bash deploy/deploy.sh -h 34.221.130.61 -i RSA.pem
-```
-
-The SSH key must be available at the specified path.
-
-### Production Environment
-
-The EC2 application directory is:
-
-```text
-/home/ubuntu/foodtrailer
-```
-
-The production `.env` file is stored in that directory.
-
-Production settings should include:
-
-```dotenv
-DJANGO_DEBUG=False
-DJANGO_ALLOWED_HOSTS=34.221.130.61
-```
-
-A separate secret key and the production PostgreSQL credentials must also be configured.
-
-### Verify the Application Service
-
-Connect to the EC2 instance through SSH.
-
-Check Gunicorn:
-
-```bash
-sudo systemctl status foodtrailer.service
-```
-
-Check Nginx:
-
-```bash
-sudo systemctl status nginx
-```
-
-Verify the service is enabled at startup:
-
-```bash
-sudo systemctl is-enabled foodtrailer.service
-```
-
-View recent application logs:
-
-```bash
-sudo journalctl -u foodtrailer.service -n 50 --no-pager
-```
-
-### Restart Verification
-
-The systemd service is configured to start automatically when the EC2 instance boots.
-
-To verify, reboot the instance during a maintenance window:
-
-```bash
-sudo reboot
-```
-
-After reconnecting, check the application service and confirm the live website loads without manually starting Gunicorn.
-
-## Using the Application
-
-1. Open the Dashboard to review business information.
-2. Add menu items and inventory records.
-3. Create events and update application statuses.
-4. Record sales and expenses.
-5. Open Financial Summary to review revenue and profit.
-6. Use Search to retrieve records using specific criteria.
-
-The application uses a shared Bootstrap layout, navigation bar, and footer throughout the website.
-
-## Limitations
-
-- Estimated profit includes only recorded sales and expenses.
-- Inventory quantities are managed manually; sales do not automatically deduct inventory.
-- Search results are limited to 100 records.
-- The application does not process customer payments.
-- The initial application does not include separate business-owner accounts or tenant isolation.
-
-## Author
-
-Youssef Ebed
-
-CS 408 – Full Stack Web Development
-
-Boise State University
-
-Fall 2026
-
-
-## Aladdin's BMS – CS 471 Portfolio Project
-
-Aladdin's BMS expands my original Food Trailer Management System into business management software for multiple businesses.
-
-### Development Roadmap
-
-- Checkpoint 8: GitHub workflow and project organization
-- Checkpoint 9: Authentication and business accounts
-- Checkpoint 10: Payment methods and customer support
-- Checkpoint 11: Employee management and payroll
-- Checkpoint 12: Financial charts and expense reports
-- Checkpoint 13: Automated testing and CI/CD
-- Checkpoint 14: Docker, database backups, and security
-- Checkpoint 15: Monitoring, accessibility, and extra credit
-- Checkpoint 16: Final testing and portfolio presentation
-
-### Development Workflow
-
-Each checkpoint is tracked using GitHub Issues.
-Changes are developed on feature branches and submitted through pull requests before merging into main.
-
-### Current Status
-
-Checkpoints 1–7 are complete.
-Checkpoint 8 is in progress.
-Checkpoints 9–16 are planned.
-
-## Checkpoint 9 – Business Authentication
-
-Aladdin's BMS now supports business accounts and role-based access.
-
-### Features
-
-- Secure user registration, login, and logout
-- Business registration and setup
-- Business profile and settings management
-- Owner, Manager, and Employee roles
-- Business-specific menu, inventory, events, sales, and expenses
-- Restricted financial reports
-- Team membership management
-- Automated authentication and data-isolation testing
-
-### Permissions
+### Role Permissions
 
 | Feature | Owner | Manager | Employee |
 |---|---|---|---|
@@ -528,70 +411,391 @@ Aladdin's BMS now supports business accounts and role-based access.
 | Edit business settings | Yes | No | No |
 | Manage team members | Yes | No | No |
 
-### Existing Data
+Business records are filtered according to the user's active business.
 
-Records created before Checkpoint 9 are retained but initially
-unassigned to a business.
+This helps prevent unauthorized access to another business's records.
 
-Preview the records before assigning them:
+## Software Engineering Practices
 
-    python manage.py assign_legacy_business --username YOUR_USERNAME
+The project incorporates software engineering practices as part of the CS 471 Individual Portfolio Project.
 
-After verifying the business and record counts, back up the
-database and assign the records:
+### Version Control
 
-    python manage.py assign_legacy_business --username YOUR_USERNAME --apply
+Git and GitHub are used to manage source code.
 
-Only assign records when they all belong to the selected business.
+Development uses feature branches and pull requests.
 
-### Tests
+Completed changes are merged into the main branch.
 
-    python manage.py check
-    python manage.py test
-    python manage.py makemigrations --check
+### Issue Tracking
 
-Do not deploy until authorization, data isolation, migrations,
-and production security settings have been verified.
+GitHub Issues are used to:
 
-## Checkpoint 10 – Payment Methods and Customer Support
+- Track development checkpoints
+- Organize tasks
+- Document requirements
+- Record completed features
+- Connect development work to project goals
 
-### Payment Tracking
+### Pull Requests and Code Review
 
-Sales support:
-- Cash
-- Venmo
-- Square
-- Other
+The project uses a pull request workflow.
 
-Square payments are recorded manually; the application
-does not process payments.
+Pull requests are associated with GitHub Issues.
 
-Existing sales retain their data and receive the payment
-method "Unspecified (legacy)" until updated.
+A pull request template provides a checklist for:
 
-### Consultation and Quotes
+- Code changes
+- Testing
+- Permissions
+- Security
+- Database migrations
+- Documentation
+- Self-review
 
-Visitors can submit consultation and pricing quote requests
-without an account.
+### Database Design
 
-Requests are saved to the database and reviewed in Django Admin.
-Email notifications are not yet automated.
+The project uses a relational database.
 
-### Help Chat
+Django models define the application's database structure.
 
-A basic FAQ chat is available on the website.
+Relationships include:
 
-It answers preset questions about payments, accounts,
-permissions, and consultations. It is not a live chat
-or AI assistant.
+- Users and business memberships
+- Businesses and menu items
+- Businesses and inventory
+- Businesses and events
+- Businesses and sales
+- Businesses and expenses
+- Sales and menu items
+- Events and financial records
 
-### Support Contact
+Schema migrations are maintained under version control.
 
-Set APP_SUPPORT_EMAIL in the environment to display
-a public support email on the login and request pages.
+## Automated Testing
 
-### Testing
+The application uses Django's built-in testing framework.
 
-    python manage.py check
-    python manage.py test
-    python manage.py makemigrations --check
+Automated tests cover:
+
+- Database models
+- Authentication
+- Registration
+- Business permissions
+- Business data isolation
+- Menu management
+- Inventory management
+- Event management
+- Sales management
+- Payment methods
+- Expense tracking
+- Financial calculations
+- Conditional search
+- Consultation requests
+- Form validation
+
+### Run All Tests
+
+```bash
+python manage.py test
+```
+
+### Previous Test Results
+
+- Checkpoint 7: 85 tests passed
+- Checkpoint 9: 102 tests passed
+- Checkpoint 10: 123 tests passed
+
+Checkpoint 13 adds additional integration tests.
+
+## Code Coverage
+
+Checkpoint 13 introduces coverage reporting using Coverage.py.
+
+### Install Development Dependencies
+
+```bash
+python -m pip install -r requirements-dev.txt
+```
+
+### Generate Coverage Reports
+
+```bash
+coverage run manage.py test
+coverage report --show-missing
+coverage html
+```
+
+The HTML report is generated in:
+
+```text
+htmlcov/index.html
+```
+
+Coverage measures application code across:
+
+- accounts
+- dashboard
+- support
+
+Test and migration files are excluded from the coverage calculation.
+
+### Coverage Result
+
+### Coverage Result
+
+The application achieved **86% automated test coverage**
+using Coverage.py.
+
+Verification results:
+- 126 automated tests passed
+- Django system checks passed
+- Ruff static analysis passed
+- No missing database migrations
+- HTML coverage report generated successfully
+
+Coverage was measured on December 8, 2026.
+
+## Static Analysis
+
+Checkpoint 13 introduces Ruff for Python static analysis.
+
+Run:
+
+```bash
+ruff check .
+```
+
+Ruff is configured through `pyproject.toml`.
+
+The configuration checks for selected critical Python errors.
+
+## Continuous Integration
+
+Checkpoint 13 adds GitHub Actions continuous integration.
+
+The workflow is designed to run when code is pushed or a pull request is opened.
+
+Checks include:
+
+1. Django system checks
+2. Database migration verification
+3. Ruff static analysis
+4. Automated testing
+5. Coverage reporting
+6. PostgreSQL integration tests
+
+The CI workflow must pass before Checkpoint 13 is considered complete.
+
+### CI Workflow
+
+The configuration is located at:
+
+```text
+.github/workflows/ci.yml
+```
+
+### CI Status
+
+Checkpoint 13 implementation and verification are in progress.
+
+## Integration Testing
+
+Checkpoint 13 introduces integration tests that verify complete application workflows.
+
+Integration tests cover:
+
+- Business registration
+- User authentication
+- Menu item creation
+- Sale recording
+- Financial reporting
+- Consultation request submission
+- Business data isolation
+
+The integration tests are designed to run with Django's test framework.
+
+GitHub Actions also includes a PostgreSQL integration testing job.
+
+## System Architecture
+
+The application architecture is documented in:
+
+[System Architecture](docs/architecture.md)
+
+The architecture documentation includes:
+
+- System overview
+- Deployment architecture
+- Application components
+- Database relationships
+- Authentication and permissions
+- Data isolation
+- Testing and quality assurance
+- Cloud deployment
+- Development workflow
+
+Mermaid diagrams are used to visualize the system.
+
+## AWS EC2 Deployment
+
+The project includes deployment scripts for an AWS EC2 Ubuntu server.
+
+The deployment stack includes:
+
+- AWS EC2
+- Ubuntu Linux
+- Nginx
+- Gunicorn
+- PostgreSQL
+- Django
+- systemd
+
+Previously documented application address:
+
+http://34.221.130.61/
+
+The current live deployment and production configuration should be verified before the final portfolio submission.
+
+### Deployment Scripts
+
+#### `start.sh`
+
+Creates the local development environment and starts Django.
+
+#### `deploy/setup-ec2.sh`
+
+Configures the EC2 server.
+
+It installs and configures necessary services and dependencies.
+
+#### `deploy/deploy.sh`
+
+Deploys application updates to EC2.
+
+The deployment script:
+
+1. Runs automated tests.
+2. Transfers application files.
+3. Installs dependencies.
+4. Applies migrations.
+5. Collects static files.
+6. Restarts Gunicorn.
+7. Checks the website response.
+
+### Deploy to EC2
+
+```bash
+bash deploy/deploy.sh -h 34.221.130.61 -i RSA.pem
+```
+
+A valid private SSH key is required.
+
+### Production Configuration
+
+Production environment variables should include:
+
+```dotenv
+DJANGO_DEBUG=False
+DJANGO_ALLOWED_HOSTS=34.221.130.61
+```
+
+Production requires its own secure secret key and database credentials.
+
+## Development Checkpoints
+
+### Completed
+
+- Checkpoints 1–7: Original Food Trailer Management System
+- Checkpoint 9: Business authentication and data isolation
+- Checkpoint 10: Payment methods and customer support
+
+### Project Organization
+
+- Checkpoint 8: GitHub issues, branches, and workflow organization established; remaining branch-protection and review requirements are being finalized
+
+### In Progress
+
+- Checkpoint 13: Automated testing, CI, coverage, static analysis, integration testing, and architecture documentation
+
+### Planned Improvements
+
+- Checkpoint 11: Employee management and payroll
+- Checkpoint 12: Financial charts and expense reporting
+- Checkpoint 14: Docker, database backups, and security improvements
+- Checkpoint 15: Monitoring, accessibility, and extra credit
+- Checkpoint 16: Final testing, documentation, and portfolio presentation
+
+## Security Practices
+
+The application currently uses:
+
+- Django authentication
+- Password hashing
+- Role-based permissions
+- Business data isolation
+- CSRF protection
+- Server-side form validation
+- Environment-based configuration
+- Git exclusions for private keys and `.env` files
+
+Additional security work is planned for Checkpoint 14.
+
+This includes:
+
+- Dependency vulnerability scanning
+- Code scanning
+- Secret scanning
+- HTTPS configuration
+- Database backup and restoration procedures
+
+## Current Limitations
+
+- Square transactions are entered manually.
+- The help chat is a predefined FAQ assistant, not a live support service.
+- Consultation requests are stored in the database without automated email notifications.
+- Inventory does not automatically decrease when a sale is recorded.
+- Estimated profit includes only recorded revenue and expenses.
+- Search results are limited to 100 records.
+- Existing sales with unknown payment methods are labeled "Unspecified (legacy)."
+- Additional production hardening and security verification are planned.
+
+## Future Improvements
+
+Potential future features include:
+
+- Employee management
+- Payroll tracking
+- Expense charts
+- Monthly and yearly financial reporting
+- Docker support
+- Automated database backups
+- Application monitoring
+- Error tracking
+- Accessibility improvements
+- Automated deployment
+- Additional security improvements
+
+## Author
+
+Youssef Ebed
+
+Boise State University
+
+CS 408 — Full Stack Web Development
+
+CS 471 — Software Engineering
+
+Fall 2026
+
+## Project Repository
+
+[GitHub Repository](https://github.com/YoussefBoise/Cs-408-Final-Project)
+
+## Conclusion
+
+Aladdin's BMS is a full-stack business management application designed for food trailer and small business owners.
+
+The project demonstrates practical software engineering concepts through authentication, database management, role-based permissions, testing, issue tracking, version control, and cloud deployment.
+
+The CS 471 Individual Portfolio Project expands the application by incorporating additional professional development practices such as automated testing, continuous integration, code coverage, static analysis, architecture documentation, and structured development workflows.

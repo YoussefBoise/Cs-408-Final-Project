@@ -20,3 +20,10 @@ db.sqlite3
 # Operating system files
 .DS_Store
 Thumbs.db
+# Test coverage and static analysis
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+.ruff_cache/
+.pytest_cache/
