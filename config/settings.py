@@ -45,7 +45,9 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'dashboard',
     'accounts',
+    'support',
 ]
+SUPPORT_EMAIL = os.getenv("APP_SUPPORT_EMAIL", "").strip()
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',

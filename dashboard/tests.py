@@ -543,6 +543,7 @@ class SalesManagementTests(TestCase):
             "quantity": 3,
             "unit_price": "6.00",
             "sale_date": "2026-11-20",
+            "payment_method": "cash",
         }
 
     def create_sale(self):

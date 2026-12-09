@@ -1,5 +1,6 @@
 from functools import wraps
 
+from django.conf import settings
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import PermissionDenied
 from django.shortcuts import redirect
@@ -31,15 +32,25 @@ def get_active_membership(request):
 
 
 def business_context(request):
-    if not request.user.is_authenticated:
-        return {}
+    context = {
+        "support_email": getattr(
+            settings,
+            "SUPPORT_EMAIL",
+            "",
+        ),
+    }
 
-    return {
+    if not request.user.is_authenticated:
+        return context
+
+    context.update({
         "active_membership": get_active_membership(request),
         "available_memberships": BusinessMembership.objects.filter(
             user=request.user
         ).select_related("business"),
-    }
+    })
+
+    return context
 
 
 def business_access(*allowed_roles):

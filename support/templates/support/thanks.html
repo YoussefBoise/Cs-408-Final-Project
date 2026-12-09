@@ -1,0 +1,32 @@
+{% extends "dashboard/base.html" %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+    <div class="col-md-7">
+
+        <div class="card text-center">
+            <div class="card-body p-5">
+
+                <h1 class="mb-3">
+                    Thank You!
+                </h1>
+
+                <p>
+                    Your request has been received.
+                    Our team will review it and
+                    follow up using your contact details.
+                </p>
+
+                <a href="{% url 'login' %}"
+                   class="btn btn-primary mt-3">
+                    Back to Login
+                </a>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

@@ -165,7 +165,6 @@ class EventForm(forms.ModelForm):
 
 
 class SaleForm(forms.ModelForm):
-
     class Meta:
         model = Sale
 
@@ -175,6 +174,7 @@ class SaleForm(forms.ModelForm):
             "quantity",
             "unit_price",
             "sale_date",
+            "payment_method",
         ]
 
         widgets = {
@@ -188,21 +188,25 @@ class SaleForm(forms.ModelForm):
                 attrs={
                     "class": "form-control",
                     "min": "1",
-                    "step": "1"
+                    "step": "1",
                 }
             ),
             "unit_price": forms.NumberInput(
                 attrs={
                     "class": "form-control",
                     "step": "0.01",
-                    "min": "0"
+                    "min": "0",
                 }
             ),
             "sale_date": forms.DateInput(
                 attrs={"class": "form-control", "type": "date"},
-                format="%Y-%m-%d"
+                format="%Y-%m-%d",
+            ),
+            "payment_method": forms.Select(
+                attrs={"class": "form-select"}
             ),
         }
+
     def __init__(self, *args, business=None, **kwargs):
         super().__init__(*args, **kwargs)
 
@@ -213,6 +217,29 @@ class SaleForm(forms.ModelForm):
         self.fields["event"].queryset = (
             Event.objects.filter(business=business)
         )
+
+        choices = [
+            ("", "Select payment method"),
+        ]
+
+        choices += [
+            (value, label)
+            for value, label in Sale.PAYMENT_METHOD_CHOICES
+            if value != "unspecified"
+        ]
+
+        if (
+            self.instance.pk
+            and self.instance.payment_method == "unspecified"
+        ):
+            choices.insert(
+                1,
+                ("unspecified", "Unspecified (legacy)"),
+            )
+        elif not self.instance.pk:
+            self.initial["payment_method"] = ""
+
+        self.fields["payment_method"].choices = choices
 
     def clean_quantity(self):
         quantity = self.cleaned_data["quantity"]
@@ -233,7 +260,6 @@ class SaleForm(forms.ModelForm):
             )
 
         return price
-
 
 class ExpenseForm(forms.ModelForm):
     class Meta:
