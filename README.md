@@ -1056,3 +1056,58 @@ Checkpoint 15 introduces tests for:
 
 Final verification results are recorded after GitHub Actions
 completes successfully.
+
+
+## Final Portfolio Results
+
+### Quality Assurance
+
+| Verification | Result |
+|---|---|
+| Automated tests | 133 passed |
+| Application code coverage | 86% |
+| PostgreSQL integration tests | 3 passed |
+| Django system checks | Passed |
+| Ruff static analysis | Passed |
+| Database migration checks | Passed |
+| CodeQL security analysis | Passed |
+| Accessibility scans | 6 completed |
+| Detected accessibility violations | 0 |
+| Production monitoring | Passed |
+
+### Final Engineering Improvements
+
+- Main branch protection and required CI checks
+- Daily production PostgreSQL backups
+- Approximately 14-day database backup retention
+- Complete DevContainer configuration
+- Structured JSON application logging
+- Automated production health monitoring
+- English and partial Spanish localization
+- Desktop and mobile accessibility auditing
+
+### Verification Evidence
+
+- [Continuous Integration](https://github.com/YoussefBoise/Cs-408-Final-Project/actions/runs/48464482927)
+- [CodeQL Security Analysis](https://github.com/YoussefBoise/Cs-408-Final-Project/actions/runs/48464482921)
+- [Accessibility Audit](https://github.com/YoussefBoise/Cs-408-Final-Project/actions/runs/48464482847)
+- [Production Monitoring](https://github.com/YoussefBoise/Cs-408-Final-Project/actions/runs/48464707985)
+- [System Architecture](docs/architecture.md)
+
+### Live Application
+
+https://34.221.130.61/
+
+### Known Limitations
+
+- Production deployment is manually initiated.
+- Spanish localization is partial.
+- Automated accessibility audits cover selected public pages.
+- Automated alerts monitor production availability.
+- Off-site backups remain future work.
+- Production uses an IP address rather than a domain.
+
+### AI Assistance
+
+OpenAI ChatGPT was used to assist with implementation,
+code generation, debugging, and technical documentation.
