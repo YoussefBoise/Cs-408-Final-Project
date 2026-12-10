@@ -24,6 +24,8 @@ SERVER="ubuntu@$HOST"
 cd "$(dirname "$0")/.."
 
 echo "Running tests..."
+python manage.py check
+python manage.py makemigrations --check
 python manage.py test
 
 echo "Copying application to EC2..."
@@ -31,13 +33,24 @@ echo "Copying application to EC2..."
 ssh -i "$KEY" "$SERVER" "mkdir -p $APP_DIR"
 
 tar \
-    --exclude=.git \
-    --exclude=.venv \
-    --exclude=.env \
-    --exclude=db.sqlite3 \
-    --exclude=RSA.pem \
-    --exclude=__pycache__ \
-    --exclude=staticfiles \
+    --exclude='.git' \
+    --exclude='.venv' \
+    --exclude='venv' \
+    --exclude='.env' \
+    --exclude='.env.*' \
+    --exclude='*.pem' \
+    --exclude='*.ppk' \
+    --exclude='*.sqlite3' \
+    --exclude='backups' \
+    --exclude='__pycache__' \
+    --exclude='staticfiles' \
+    --exclude='.coverage*' \
+    --exclude='coverage.xml' \
+    --exclude='htmlcov' \
+    --exclude='.ruff_cache' \
+    --exclude='.pytest_cache' \
+    --exclude='.idea' \
+    --exclude='.vscode' \
     -czf - . | ssh -i "$KEY" "$SERVER" \
     "tar -xzf - -C $APP_DIR"
 
@@ -46,17 +59,26 @@ echo "Installing dependencies and applying migrations..."
 ssh -i "$KEY" "$SERVER" "
     set -e
     cd $APP_DIR
+
     if [ ! -d .venv ]; then
         python3 -m venv .venv
     fi
+
     .venv/bin/python -m pip install -r requirements.txt
-    .venv/bin/python manage.py migrate
+    .venv/bin/python manage.py check
+    .venv/bin/python manage.py migrate --noinput
     .venv/bin/python manage.py collectstatic --noinput
+
     sudo systemctl restart foodtrailer.service
+    sudo systemctl is-active foodtrailer.service
 "
 
-echo "Checking live website..."
+echo "Checking secure live website..."
 
-curl --fail --show-error "http://$HOST/"
+curl --fail --show-error --silent --location \
+    --retry 3 --retry-delay 2 \
+    --output /dev/null \
+    "https://$HOST/"
 
-echo "Deployment completed."
+echo "Deployment completed successfully."
+echo "Live website: https://$HOST/"
