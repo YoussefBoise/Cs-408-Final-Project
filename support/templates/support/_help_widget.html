@@ -1,4 +1,4 @@
-<div class="position-fixed bottom-0 end-0 m-3"
+<div lang="en" class="position-fixed bottom-0 end-0 m-3"
      style="z-index:1050; width:min(340px, calc(100vw - 2rem));">
 
     <div id="bmsHelpPanel"
@@ -125,6 +125,14 @@
 
         if (opening) {
             input.focus();
+        }
+    });
+
+    panel.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") {
+            panel.hidden = true;
+            toggle.setAttribute("aria-expanded", "false");
+            toggle.focus();
         }
     });
 

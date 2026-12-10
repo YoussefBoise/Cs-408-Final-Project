@@ -1,4 +1,5 @@
 {% extends "dashboard/base.html" %}
+{% load i18n %}
 
 {% block content %}
 <h1>Delete Menu Item</h1>
@@ -19,6 +20,6 @@
     </button>
 
     <a href="{% url 'menu_list' %}"
-       class="btn btn-secondary">Cancel</a>
+       class="btn btn-secondary">{% translate "Cancel" %}</a>
 </form>
 {% endblock %}

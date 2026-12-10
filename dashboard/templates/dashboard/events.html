@@ -1,11 +1,12 @@
 
 {% extends "dashboard/base.html" %}
+{% load i18n %}
 
 {% block content %}
 
 <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
     <div>
-        <h1 class="mb-2">Events</h1>
+        <h1 class="mb-2">{% translate "Events" %}</h1>
         <p class="text-muted mb-0">
             Manage upcoming events, application deadlines,
             and application statuses.
@@ -14,7 +15,7 @@
 
     <a href="{% url 'event_create' %}"
        class="btn btn-primary">
-        + Add Event
+        {% translate "+ Add Event" %}
     </a>
 </div>
 
@@ -22,7 +23,7 @@
     <div class="card-body">
 
         <div class="d-flex justify-content-between align-items-center mb-3">
-            <h2 class="h5 mb-0">Event List</h2>
+            <h2 class="h5 mb-0">{% translate "Event List" %}</h2>
 
             <span class="badge bg-secondary">
                 {{ events|length }} Events
@@ -34,13 +35,13 @@
 
                 <thead class="table-light">
                     <tr>
-                        <th scope="col">Event</th>
-                        <th scope="col">Location</th>
-                        <th scope="col">Event Date</th>
-                        <th scope="col">Deadline</th>
-                        <th scope="col">Application Fee</th>
-                        <th scope="col">Status</th>
-                        <th scope="col">Actions</th>
+                        <th scope="col">{% translate "Event" %}</th>
+                        <th scope="col">{% translate "Location" %}</th>
+                        <th scope="col">{% translate "Event Date" %}</th>
+                        <th scope="col">{% translate "Deadline" %}</th>
+                        <th scope="col">{% translate "Application Fee" %}</th>
+                        <th scope="col">{% translate "Status" %}</th>
+                        <th scope="col">{% translate "Actions" %}</th>
                     </tr>
                 </thead>
 
@@ -76,12 +77,12 @@
 
                             {% elif event.application_status == "Rejected" %}
                                 <span class="badge bg-danger">
-                                    Rejected
+                                    {% translate "Rejected" %}
                                 </span>
 
                             {% elif event.application_status == "Applied" %}
                                 <span class="badge bg-info text-dark">
-                                    Applied
+                                    {% translate "Applied" %}
                                 </span>
 
                             {% else %}
@@ -95,12 +96,12 @@
                             <div class="d-flex gap-2">
                                 <a href="{% url 'event_edit' event.pk %}"
                                    class="btn btn-sm btn-outline-primary">
-                                    Edit
+                                    {% translate "Edit" %}
                                 </a>
 
                                 <a href="{% url 'event_delete' event.pk %}"
                                    class="btn btn-sm btn-outline-danger">
-                                    Delete
+                                    {% translate "Delete" %}
                                 </a>
                             </div>
                         </td>

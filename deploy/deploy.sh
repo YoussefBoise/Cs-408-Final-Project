@@ -26,7 +26,16 @@ cd "$(dirname "$0")/.."
 echo "Running tests..."
 python manage.py check
 python manage.py makemigrations --check
-python manage.py test
+if [ "${SKIP_LOCAL_TESTS:-0}" = "1" ]; then
+    if [ -n "$(git status --porcelain)" ]; then
+        echo "ERROR: Commit all changes before skipping local tests."
+        exit 1
+    fi
+
+    echo "Skipping local tests. CI verification required."
+else
+    python manage.py test
+fi
 
 echo "Copying application to EC2..."
 

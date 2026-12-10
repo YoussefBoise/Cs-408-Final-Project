@@ -1,4 +1,5 @@
 {% extends "dashboard/base.html" %}
+{% load i18n %}
 
 {% block content %}
 
@@ -9,7 +10,7 @@
             <div class="card-body p-4">
 
                 <h1 class="mb-3">
-                    Request a Consultation or Quote
+                    {% translate "Request a Consultation or Quote" %}
                 </h1>
 
                 <p class="text-muted">
@@ -25,7 +26,7 @@
 
                     <button type="submit"
                             class="btn btn-primary w-100">
-                        Submit Request
+                        {% translate "Submit Request" %}
                     </button>
                 </form>
 

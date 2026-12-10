@@ -1,20 +1,21 @@
 
 {% extends "dashboard/base.html" %}
+{% load i18n %}
 
 {% block content %}
 
 <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
     <div>
-        <h1 class="mb-2">Inventory Management</h1>
+        <h1 class="mb-2">{% translate "Inventory Management" %}</h1>
 
         <p class="text-muted mb-0">
-            Track ingredients, supplies, quantities, and low-stock items.
+            {% translate "Track ingredients, supplies, quantities, and low-stock items." %}
         </p>
     </div>
 
     <a href="{% url 'inventory_create' %}"
        class="btn btn-primary">
-        + Add Inventory Item
+        {% translate "+ Add Inventory Item" %}
     </a>
 </div>
 
@@ -22,7 +23,7 @@
     <div class="card-body">
 
         <div class="d-flex justify-content-between align-items-center mb-3">
-            <h2 class="h5 mb-0">Inventory Items</h2>
+            <h2 class="h5 mb-0">{% translate "Inventory Items" %}</h2>
 
             <span class="badge bg-secondary">
                 {{ items|length }} Items
@@ -34,13 +35,13 @@
 
                 <thead class="table-light">
                     <tr>
-                        <th scope="col">Name</th>
-                        <th scope="col">Category</th>
-                        <th scope="col">Quantity</th>
-                        <th scope="col">Unit</th>
-                        <th scope="col">Unit Cost</th>
-                        <th scope="col">Status</th>
-                        <th scope="col">Actions</th>
+                        <th scope="col">{% translate "Name" %}</th>
+                        <th scope="col">{% translate "Category" %}</th>
+                        <th scope="col">{% translate "Quantity" %}</th>
+                        <th scope="col">{% translate "Unit" %}</th>
+                        <th scope="col">{% translate "Unit Cost" %}</th>
+                        <th scope="col">{% translate "Status" %}</th>
+                        <th scope="col">{% translate "Actions" %}</th>
                     </tr>
                 </thead>
 
@@ -71,13 +72,13 @@
                             {% if item.is_low_stock %}
 
                                 <span class="badge bg-danger">
-                                    Low Stock
+                                    {% translate "Low Stock" %}
                                 </span>
 
                             {% else %}
 
                                 <span class="badge bg-success">
-                                    In Stock
+                                    {% translate "In Stock" %}
                                 </span>
 
                             {% endif %}
@@ -88,12 +89,12 @@
 
                                 <a href="{% url 'inventory_edit' item.pk %}"
                                    class="btn btn-sm btn-outline-primary">
-                                    Edit
+                                    {% translate "Edit" %}
                                 </a>
 
                                 <a href="{% url 'inventory_delete' item.pk %}"
                                    class="btn btn-sm btn-outline-danger">
-                                    Delete
+                                    {% translate "Delete" %}
                                 </a>
 
                             </div>
