@@ -1,0 +1,371 @@
+# Spanish translations for Aladdin's BMS.
+# Copyright (C) 2026 ORGANIZATION
+# This file is distributed under the same license as the Aladdin's BMS
+# project.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Aladdin's BMS VERSION\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-12-09 20:17-0700\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: es\n"
+"Language-Team: es <LL@li.org>\n"
+"Plural-Forms: nplurals=3; plural=(n == 1 ? 0 : n != 0 && n % 1000000 == 0"
+" ? 1 : 2);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+msgid "Food Trailer Management System"
+msgstr "Sistema de gestión de negocios"
+
+msgid "Food Trailer Management"
+msgstr "Gestión de negocios"
+
+msgid "Skip to content"
+msgstr "Saltar al contenido"
+
+msgid "Main navigation"
+msgstr "Navegación principal"
+
+msgid "Toggle navigation"
+msgstr "Mostrar navegación"
+
+msgid "Dashboard"
+msgstr "Panel de control"
+
+msgid "Menu"
+msgstr "Menú"
+
+msgid "Inventory"
+msgstr "Inventario"
+
+msgid "Events"
+msgstr "Eventos"
+
+msgid "Sales"
+msgstr "Ventas"
+
+msgid "Expenses"
+msgstr "Gastos"
+
+msgid "Finances"
+msgstr "Finanzas"
+
+msgid "Search"
+msgstr "Buscar"
+
+msgid "Language"
+msgstr "Idioma"
+
+msgid "Apply"
+msgstr "Aplicar"
+
+msgid "Signed in as"
+msgstr "Sesión iniciada como"
+
+msgid "Business Settings"
+msgstr "Configuración del negocio"
+
+msgid "Team"
+msgstr "Equipo"
+
+msgid "Select business"
+msgstr "Seleccionar negocio"
+
+msgid "Switch"
+msgstr "Cambiar"
+
+msgid "Log Out"
+msgstr "Cerrar sesión"
+
+msgid "Log In"
+msgstr "Iniciar sesión"
+
+msgid "Log in"
+msgstr "Iniciar sesión"
+
+msgid "Register Business"
+msgstr "Registrar negocio"
+
+msgid "Register Your Business"
+msgstr "Registra tu negocio"
+
+msgid "Business Dashboard"
+msgstr "Panel del negocio"
+
+msgid "Revenue"
+msgstr "Ingresos"
+
+msgid "Estimated Profit"
+msgstr "Beneficio estimado"
+
+msgid "Upcoming Events"
+msgstr "Próximos eventos"
+
+msgid "Application Deadlines"
+msgstr "Fechas límite de solicitud"
+
+msgid "Low Inventory"
+msgstr "Inventario bajo"
+
+msgid "Recent Sales"
+msgstr "Ventas recientes"
+
+msgid "Recent Expenses"
+msgstr "Gastos recientes"
+
+msgid "No upcoming events."
+msgstr "No hay eventos próximos."
+
+msgid "No outstanding upcoming deadlines."
+msgstr "No hay fechas límite pendientes."
+
+msgid "No low-stock items."
+msgstr "No hay productos con existencias bajas."
+
+msgid "No sales recorded."
+msgstr "No hay ventas registradas."
+
+msgid "No expenses recorded."
+msgstr "No hay gastos registrados."
+
+msgid "Search Records"
+msgstr "Buscar registros"
+
+msgid "Full Financial Summary"
+msgstr "Resumen financiero completo"
+
+msgid "Aladdin's BMS Login"
+msgstr "Inicio de sesión de Aladdin's BMS"
+
+msgid "Username"
+msgstr "Nombre de usuario"
+
+msgid "Password"
+msgstr "Contraseña"
+
+msgid "Invalid username or password."
+msgstr "Usuario o contraseña incorrectos."
+
+msgid "Don't have an account?"
+msgstr "¿No tienes una cuenta?"
+
+msgid "Need help getting started?"
+msgstr "¿Necesitas ayuda para comenzar?"
+
+msgid "Request a Consultation or Quote"
+msgstr "Solicitar una consulta o cotización"
+
+msgid "Owner Account"
+msgstr "Cuenta del propietario"
+
+msgid "Business Information"
+msgstr "Información del negocio"
+
+msgid "Create Business Account"
+msgstr "Crear cuenta de negocio"
+
+msgid "Already registered?"
+msgstr "¿Ya estás registrado?"
+
+msgid "Menu Management"
+msgstr "Gestión del menú"
+
+msgid "Menu Items"
+msgstr "Productos del menú"
+
+msgid "+ Add Menu Item"
+msgstr "+ Añadir producto"
+
+msgid "Inventory Management"
+msgstr "Gestión del inventario"
+
+msgid "Inventory Items"
+msgstr "Productos del inventario"
+
+msgid "+ Add Inventory Item"
+msgstr "+ Añadir producto al inventario"
+
+msgid "Event List"
+msgstr "Lista de eventos"
+
+msgid "+ Add Event"
+msgstr "+ Añadir evento"
+
+msgid "Sales Management"
+msgstr "Gestión de ventas"
+
+msgid "Recorded Sales"
+msgstr "Ventas registradas"
+
+msgid "+ Add Sale"
+msgstr "+ Añadir venta"
+
+msgid "Expense Management"
+msgstr "Gestión de gastos"
+
+msgid "Recorded Expenses"
+msgstr "Gastos registrados"
+
+msgid "+ Add Expense"
+msgstr "+ Añadir gasto"
+
+msgid "Name"
+msgstr "Nombre"
+
+msgid "Category"
+msgstr "Categoría"
+
+msgid "Description"
+msgstr "Descripción"
+
+msgid "Price"
+msgstr "Precio"
+
+msgid "Quantity"
+msgstr "Cantidad"
+
+msgid "Unit"
+msgstr "Unidad"
+
+msgid "Unit Cost"
+msgstr "Costo unitario"
+
+msgid "Unit Price"
+msgstr "Precio unitario"
+
+msgid "Total Cost"
+msgstr "Costo total"
+
+msgid "Payment"
+msgstr "Pago"
+
+msgid "Date"
+msgstr "Fecha"
+
+msgid "Event"
+msgstr "Evento"
+
+msgid "Event Date"
+msgstr "Fecha del evento"
+
+msgid "Deadline"
+msgstr "Fecha límite"
+
+msgid "Application Fee"
+msgstr "Tarifa de solicitud"
+
+msgid "Location"
+msgstr "Ubicación"
+
+msgid "Status"
+msgstr "Estado"
+
+msgid "Availability"
+msgstr "Disponibilidad"
+
+msgid "Actions"
+msgstr "Acciones"
+
+msgid "Available"
+msgstr "Disponible"
+
+msgid "Unavailable"
+msgstr "No disponible"
+
+msgid "Low Stock"
+msgstr "Existencias bajas"
+
+msgid "In Stock"
+msgstr "En existencia"
+
+msgid "Edit"
+msgstr "Editar"
+
+msgid "Delete"
+msgstr "Eliminar"
+
+msgid "Save"
+msgstr "Guardar"
+
+msgid "Cancel"
+msgstr "Cancelar"
+
+msgid "Back"
+msgstr "Volver"
+
+msgid "None"
+msgstr "Ninguno"
+
+msgid "Back to Dashboard"
+msgstr "Volver al panel"
+
+msgid "Search Filters"
+msgstr "Filtros de búsqueda"
+
+msgid "Record Type"
+msgstr "Tipo de registro"
+
+msgid "Select a Type"
+msgstr "Seleccionar un tipo"
+
+msgid "Keyword / Name"
+msgstr "Palabra clave / Nombre"
+
+msgid "Financial Summary"
+msgstr "Resumen financiero"
+
+msgid "Total Revenue"
+msgstr "Ingresos totales"
+
+msgid "Total Expenses"
+msgstr "Gastos totales"
+
+msgid "Submit Request"
+msgstr "Enviar solicitud"
+
+msgid "Thank You!"
+msgstr "¡Gracias!"
+
+msgid "Back to Login"
+msgstr "Volver al inicio de sesión"
+
+msgid "Support:"
+msgstr "Soporte:"
+
+msgid "Store / Vendor"
+msgstr "Tienda / Proveedor"
+
+msgid "Menu Item"
+msgstr "Producto del menú"
+
+msgid "Rejected"
+msgstr "Rechazado"
+
+msgid "Applied"
+msgstr "Solicitud enviada"
+
+msgid "Manage your menu, inventory, events, sales, and expenses in one place."
+msgstr "Gestiona tu menú, inventario, eventos, ventas y gastos en un solo lugar."
+
+msgid "Upcoming events, deadlines, inventory, and business activity."
+msgstr "Próximos eventos, fechas límite, inventario y actividad del negocio."
+
+msgid "Manage your food, drinks, prices, and availability."
+msgstr "Gestiona tus alimentos, bebidas, precios y disponibilidad."
+
+msgid "Track ingredients, supplies, quantities, and low-stock items."
+msgstr "Controla ingredientes, suministros, cantidades y existencias bajas."
+
+msgid "Track food and drink sales by payment method."
+msgstr "Registra ventas de alimentos y bebidas por método de pago."
+
+msgid "Track ingredients, supplies, fees, and other business expenses."
+msgstr "Controla ingredientes, suministros, tarifas y otros gastos."
+

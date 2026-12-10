@@ -2,9 +2,11 @@
 from django.contrib import admin
 from django.urls import path, include
 from dashboard import views
-
+from config.health import health_check
 
 urlpatterns = [
+    path("health/", health_check, name="health_check"),
+    path("i18n/", include("django.conf.urls.i18n")),
     path("admin/", admin.site.urls),
     path("accounts/", include("accounts.urls")),
     path("support/", include("support.urls")),

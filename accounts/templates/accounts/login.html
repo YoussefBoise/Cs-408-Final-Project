@@ -1,4 +1,5 @@
 {% extends "dashboard/base.html" %}
+{% load i18n %}
 
 {% block content %}
 
@@ -9,12 +10,12 @@
             <div class="card-body p-4">
 
                 <h1 class="h3 text-center mb-4">
-                    Aladdin's BMS Login
+                    {% translate "Aladdin's BMS Login" %}
                 </h1>
 
                 {% if form.errors %}
                     <div class="alert alert-danger">
-                        Invalid username or password.
+                        {% translate "Invalid username or password." %}
                     </div>
                 {% endif %}
 
@@ -29,7 +30,7 @@
 
                     <div class="mb-3">
                         <label for="id_username" class="form-label">
-                            Username
+                            {% translate "Username" %}
                         </label>
 
                         <input type="text"
@@ -42,7 +43,7 @@
 
                     <div class="mb-3">
                         <label for="id_password" class="form-label">
-                            Password
+                            {% translate "Password" %}
                         </label>
 
                         <input type="password"
@@ -55,7 +56,7 @@
 
                     <button type="submit"
                             class="btn btn-primary w-100">
-                        Log In
+                        {% translate "Log In" %}
                     </button>
                 </form>
 
@@ -63,22 +64,22 @@
 
                 <div class="text-center">
                     <p class="mb-2">
-                        Don't have an account?
+                        {% translate "Don't have an account?" %}
                         <a href="{% url 'register' %}">
-                            Register Your Business
+                            {% translate "Register Your Business" %}
                         </a>
                     </p>
 
                     <p class="mb-2">
-                        Need help getting started?
+                        {% translate "Need help getting started?" %}
                         <a href="{% url 'support_request' %}">
-                            Request a Consultation or Quote
+                            {% translate "Request a Consultation or Quote" %}
                         </a>
                     </p>
 
                     {% if support_email %}
                         <p class="small text-muted mb-0">
-                            Support:
+                            {% translate "Support:" %}
                             <a href="mailto:{{ support_email }}">
                                 {{ support_email }}
                             </a>

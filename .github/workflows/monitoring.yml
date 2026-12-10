@@ -1,0 +1,63 @@
+
+name: Production Monitoring
+
+on:
+  schedule:
+    - cron: "7,22,37,52 * * * *"
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: production-monitoring
+  cancel-in-progress: false
+
+jobs:
+  monitor:
+    name: Production Health Check
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check production health
+        shell: bash
+        run: |
+          curl --fail --silent --show-error \
+            --max-time 20 \
+            --retry 2 \
+            https://34.221.130.61/health/ \
+            | python3 -c 'import json, sys; assert json.load(sys.stdin)["status"] == "healthy"'
+
+      - name: Check login page
+        run: |
+          curl --fail --silent --show-error \
+            --max-time 20 \
+            --retry 2 \
+            --output /dev/null \
+            https://34.221.130.61/accounts/login/
+
+      - name: Create outage alert
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          TITLE="Production health check failed"
+
+          EXISTING=$(gh issue list \
+            --repo "$GITHUB_REPOSITORY" \
+            --state open \
+            --limit 100 \
+            --json title,number \
+            --jq '.[] | select(.title == "Production health check failed") | .number')
+
+          if [ -z "$EXISTING" ]; then
+            gh issue create \
+              --repo "$GITHUB_REPOSITORY" \
+              --title "$TITLE" \
+              --body "The automated production monitoring check failed. Review GitHub Actions and the EC2 application logs."
+          else
+            echo "An open monitoring alert already exists."
+          fi

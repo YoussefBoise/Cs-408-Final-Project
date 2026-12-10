@@ -45,15 +45,19 @@ INSTALLED_APPS = [
 ]
 SUPPORT_EMAIL = os.getenv("APP_SUPPORT_EMAIL", "").strip()
 
+
 MIDDLEWARE = [
+    'config.monitoring.RequestMonitoringMiddleware',
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
+    'django.middleware.locale.LocaleMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
+
 
 ROOT_URLCONF = 'config.urls'
 
@@ -123,8 +127,23 @@ AUTH_PASSWORD_VALIDATORS = [
 # Internationalization
 # https://docs.djangoproject.com/en/6.1/topics/i18n/
 
-LANGUAGE_CODE = 'en-us'
+LANGUAGE_CODE = "en"
 
+LANGUAGES = [
+    ("en", "English"),
+    ("es", "Español"),
+]
+
+LOCALE_PATHS = [
+    BASE_DIR / "locale",
+]
+
+LANGUAGE_COOKIE_SECURE = os.getenv(
+    "DJANGO_HTTPS_ENABLED", "False"
+).lower() == "true"
+
+LANGUAGE_COOKIE_HTTPONLY = True
+LANGUAGE_COOKIE_SAMESITE = "Lax"
 TIME_ZONE = 'UTC'
 
 USE_I18N = True
@@ -218,3 +237,39 @@ CSRF_TRUSTED_ORIGINS = [
     for origin in os.getenv("DJANGO_CSRF_TRUSTED_ORIGINS", "").split(",")
     if origin.strip()
 ]
+
+
+
+# CP15: Structured application logging
+
+LOGGING = {
+    "version": 1,
+    "disable_existing_loggers": False,
+
+    "formatters": {
+        "json": {
+            "()": "config.monitoring.JsonFormatter",
+        },
+    },
+
+    "handlers": {
+        "monitoring_console": {
+            "class": "logging.StreamHandler",
+            "formatter": "json",
+        },
+    },
+
+    "loggers": {
+        "config.monitoring": {
+            "handlers": ["monitoring_console"],
+            "level": os.getenv("APP_LOG_LEVEL", "INFO"),
+            "propagate": False,
+        },
+
+        "config.health": {
+            "handlers": ["monitoring_console"],
+            "level": "WARNING",
+            "propagate": False,
+        },
+    },
+}

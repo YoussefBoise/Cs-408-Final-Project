@@ -354,3 +354,61 @@ Production security includes:
 - External SMTP delivery is not configured.
 - Production database backups are stored on the EC2 instance.
 - Off-site backups and scheduled database backups are future improvements.
+
+
+
+## Checkpoint 15 — Monitoring and Accessibility Architecture
+
+### Application Monitoring
+
+```mermaid
+flowchart TD
+    A[Incoming Request] --> B[Monitoring Middleware]
+    B --> C[Django Application]
+    C --> D[Database]
+    C --> E[Cache]
+    B --> F[Structured JSON Logs]
+    F --> G[Systemd Journal]
+    H[GitHub Actions Scheduler] --> I[Health Endpoint]
+    I --> D
+    I --> E
+    I --> J{Healthy?}
+    J -->|Yes| K[Successful Check]
+    J -->|No| L[GitHub Issue Alert]
+```
+
+### Internationalization
+
+Django LocaleMiddleware determines the selected language.
+
+The shared navigation provides a language selector.
+Translation catalogs provide English and Spanish interface text.
+
+Spanish localization currently covers common interface elements
+rather than all application content.
+
+### Accessibility Architecture
+
+```mermaid
+flowchart TD
+    A[GitHub Pull Request] --> B[Start Django]
+    B --> C[Playwright Browser]
+    C --> D[Desktop Viewport]
+    C --> E[Mobile Viewport]
+    D --> F[Axe Accessibility Analysis]
+    E --> F
+    F --> G[JSON Accessibility Report]
+    G --> H[GitHub Actions Artifact]
+```
+
+Accessibility improvements are shared through the base template
+and applied throughout the application.
+
+### Monitoring Limitations
+
+- Error records are stored in application logs.
+- Automated alerts monitor production availability.
+- Scheduled checks may occasionally be delayed.
+- Centralized external error tracking is not configured.
+- Automated accessibility audits cover selected public pages.
+- Spanish localization is partial.

@@ -1,0 +1,84 @@
+
+name: Accessibility Audit
+
+on:
+  push:
+    branches:
+      - main
+      - "feature/**"
+
+  pull_request:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  accessibility:
+    name: Desktop and Mobile Accessibility
+    runs-on: ubuntu-latest
+
+    env:
+      DJANGO_SECRET_KEY: accessibility-testing-only
+      DJANGO_DEBUG: "True"
+      DJANGO_ALLOWED_HOSTS: localhost,127.0.0.1
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v6
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.14"
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install -r requirements.txt
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install accessibility tools
+        run: |
+          npm install --no-save --no-package-lock \
+            playwright@1 @axe-core/playwright@4
+
+          npx playwright install --with-deps chromium
+
+      - name: Prepare database
+        run: python manage.py migrate --noinput
+
+      - name: Start application
+        run: |
+          python manage.py runserver \
+            127.0.0.1:8000 --noreload \
+            > /tmp/django-server.log 2>&1 &
+
+          for i in $(seq 1 30); do
+            if curl --fail --silent \
+              http://127.0.0.1:8000/health/ \
+              > /dev/null; then
+              exit 0
+            fi
+
+            sleep 1
+          done
+
+          cat /tmp/django-server.log
+          exit 1
+
+      - name: Run browser accessibility audits
+        run: node scripts/audit_accessibility.cjs
+
+      - name: Upload accessibility report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: accessibility-report
+          path: accessibility-report.json

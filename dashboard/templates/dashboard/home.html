@@ -1,11 +1,12 @@
 
 {% extends "dashboard/base.html" %}
+{% load i18n %}
 
 {% block content %}
 
-<h1 class="mb-3">Business Dashboard</h1>
+<h1 class="mb-3">{% translate "Business Dashboard" %}</h1>
 <p class="text-muted">
-    Upcoming events, deadlines, inventory, and business activity.
+    {% translate "Upcoming events, deadlines, inventory, and business activity." %}
 </p>
 
 <!-- Financial Summary Cards -->
@@ -14,7 +15,7 @@
     <div class="col-md-4">
         <div class="card border-success h-100">
             <div class="card-body">
-                <h5>Revenue</h5>
+                <h5>{% translate "Revenue" %}</h5>
                 <h2 class="text-success">
                     ${{ totals.revenue|floatformat:2 }}
                 </h2>
@@ -25,7 +26,7 @@
     <div class="col-md-4">
         <div class="card border-danger h-100">
             <div class="card-body">
-                <h5>Expenses</h5>
+                <h5>{% translate "Expenses" %}</h5>
                 <h2 class="text-danger">
                     ${{ totals.expenses|floatformat:2 }}
                 </h2>
@@ -36,7 +37,7 @@
     <div class="col-md-4">
         <div class="card border-primary h-100">
             <div class="card-body">
-                <h5>Estimated Profit</h5>
+                <h5>{% translate "Estimated Profit" %}</h5>
                 <h2>
                     ${{ totals.profit|floatformat:2 }}
                 </h2>
@@ -52,7 +53,7 @@
     <div class="col-lg-6">
         <div class="card h-100">
             <div class="card-body">
-                <h4>Upcoming Events</h4>
+                <h4>{% translate "Upcoming Events" %}</h4>
 
                 <ul class="list-group list-group-flush">
                     {% for event in upcoming_events %}
@@ -64,7 +65,7 @@
                     </li>
                     {% empty %}
                     <li class="list-group-item text-muted">
-                        No upcoming events.
+                        {% translate "No upcoming events." %}
                     </li>
                     {% endfor %}
                 </ul>
@@ -76,7 +77,7 @@
     <div class="col-lg-6">
         <div class="card h-100">
             <div class="card-body">
-                <h4>Application Deadlines</h4>
+                <h4>{% translate "Application Deadlines" %}</h4>
 
                 <ul class="list-group list-group-flush">
                     {% for event in application_deadlines %}
@@ -88,7 +89,7 @@
                     </li>
                     {% empty %}
                     <li class="list-group-item text-muted">
-                        No outstanding upcoming deadlines.
+                        {% translate "No outstanding upcoming deadlines." %}
                     </li>
                     {% endfor %}
                 </ul>
@@ -100,7 +101,7 @@
     <div class="col-lg-6">
         <div class="card h-100">
             <div class="card-body">
-                <h4>Low Inventory</h4>
+                <h4>{% translate "Low Inventory" %}</h4>
 
                 <ul class="list-group list-group-flush">
                     {% for item in low_stock_items %}
@@ -111,7 +112,7 @@
                     </li>
                     {% empty %}
                     <li class="list-group-item text-muted">
-                        No low-stock items.
+                        {% translate "No low-stock items." %}
                     </li>
                     {% endfor %}
                 </ul>
@@ -123,7 +124,7 @@
     <div class="col-lg-6">
         <div class="card h-100">
             <div class="card-body">
-                <h4>Recent Sales</h4>
+                <h4>{% translate "Recent Sales" %}</h4>
 
                 <ul class="list-group list-group-flush">
                     {% for sale in recent_sales %}
@@ -134,7 +135,7 @@
                     </li>
                     {% empty %}
                     <li class="list-group-item text-muted">
-                        No sales recorded.
+                        {% translate "No sales recorded." %}
                     </li>
                     {% endfor %}
                 </ul>
@@ -146,7 +147,7 @@
     <div class="col-lg-6">
         <div class="card h-100">
             <div class="card-body">
-                <h4>Recent Expenses</h4>
+                <h4>{% translate "Recent Expenses" %}</h4>
 
                 <ul class="list-group list-group-flush">
                     {% for expense in recent_expenses %}
@@ -157,7 +158,7 @@
                     </li>
                     {% empty %}
                     <li class="list-group-item text-muted">
-                        No expenses recorded.
+                        {% translate "No expenses recorded." %}
                     </li>
                     {% endfor %}
                 </ul>
@@ -169,12 +170,12 @@
 
 <div class="mt-4">
     <a href="{% url 'search' %}" class="btn btn-primary">
-        Search Records
+        {% translate "Search Records" %}
     </a>
 
     <a href="{% url 'financial_summary' %}"
        class="btn btn-outline-secondary">
-        Full Financial Summary
+        {% translate "Full Financial Summary" %}
     </a>
 </div>
 

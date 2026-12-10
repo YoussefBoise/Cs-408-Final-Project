@@ -1,4 +1,5 @@
 {% extends "dashboard/base.html" %}
+{% load i18n %}
 
 {% block content %}
 
@@ -31,10 +32,10 @@
         </p>
 
         <a href="{% url 'menu_edit' item.pk %}"
-           class="btn btn-warning">Edit</a>
+           class="btn btn-warning">{% translate "Edit" %}</a>
 
         <a href="{% url 'menu_delete' item.pk %}"
-           class="btn btn-danger">Delete</a>
+           class="btn btn-danger">{% translate "Delete" %}</a>
 
         <a href="{% url 'menu_list' %}"
            class="btn btn-secondary">Back to Menu</a>

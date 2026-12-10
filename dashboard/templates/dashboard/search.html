@@ -1,11 +1,12 @@
 
 {% extends "dashboard/base.html" %}
+{% load i18n %}
 
 {% block content %}
 
 <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
     <div>
-        <h1 class="mb-2">Search Records</h1>
+        <h1 class="mb-2">{% translate "Search Records" %}</h1>
         <p class="text-muted mb-0">
             Find events, menu items, inventory,
             and expenses using specific filters.
@@ -14,7 +15,7 @@
 
     <a href="{% url 'home' %}"
        class="btn btn-outline-secondary">
-        Back to Dashboard
+        {% translate "Back to Dashboard" %}
     </a>
 </div>
 
@@ -29,7 +30,7 @@
 <div class="card mb-4">
     <div class="card-body">
 
-        <h2 class="h5 mb-3">Search Filters</h2>
+        <h2 class="h5 mb-3">{% translate "Search Filters" %}</h2>
 
         <form method="get">
 
@@ -38,7 +39,7 @@
                 <div class="col-md-4">
                     <label for="type"
                            class="form-label fw-semibold">
-                        Record Type
+                        {% translate "Record Type" %}
                     </label>
 
                     <select name="type"
@@ -46,26 +47,26 @@
                             class="form-select"
                             required>
 
-                        <option value="">Select a Type</option>
+                        <option value="">{% translate "Select a Type" %}</option>
 
                         <option value="events"
                             {% if search_type == "events" %}selected{% endif %}>
-                            Events
+                            {% translate "Events" %}
                         </option>
 
                         <option value="menu"
                             {% if search_type == "menu" %}selected{% endif %}>
-                            Menu
+                            {% translate "Menu" %}
                         </option>
 
                         <option value="inventory"
                             {% if search_type == "inventory" %}selected{% endif %}>
-                            Inventory
+                            {% translate "Inventory" %}
                         </option>
 
                         <option value="expenses"
                             {% if search_type == "expenses" %}selected{% endif %}>
-                            Expenses
+                            {% translate "Expenses" %}
                         </option>
 
                     </select>
@@ -74,7 +75,7 @@
                 <div class="col-md-4">
                     <label for="q"
                            class="form-label fw-semibold">
-                        Keyword / Name
+                        {% translate "Keyword / Name" %}
                     </label>
 
                     <input type="text"
@@ -88,7 +89,7 @@
                 <div class="col-md-4">
                     <label for="category"
                            class="form-label fw-semibold">
-                        Category
+                        {% translate "Category" %}
                     </label>
 
                     <input type="text"
@@ -205,7 +206,7 @@
 
                 <button type="submit"
                         class="btn btn-primary">
-                    Search Records
+                    {% translate "Search Records" %}
                 </button>
 
                 <a href="{% url 'search' %}"
@@ -251,7 +252,7 @@
                     <tr>
                         <th scope="col">Record</th>
                         <th scope="col">Category / Status</th>
-                        <th scope="col">Date</th>
+                        <th scope="col">{% translate "Date" %}</th>
                         <th scope="col">Details</th>
                     </tr>
                 </thead>
@@ -315,7 +316,7 @@
 
                             {% if item.is_low_stock %}
                             <span class="badge bg-danger ms-1">
-                                Low Stock
+                                {% translate "Low Stock" %}
                             </span>
                             {% endif %}
                         </td>

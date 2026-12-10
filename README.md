@@ -939,3 +939,120 @@ collects static files, restarts Gunicorn, and verifies HTTPS.
 - CodeQL workflow execution requires GitHub verification.
 - Operating system security updates remain pending.
 - Production backup restoration has not yet been tested.
+
+
+## Checkpoint 15 — Monitoring, Accessibility and Internationalization
+
+### Application Health Monitoring
+
+The application provides a health endpoint at:
+
+https://34.221.130.61/health/
+
+The endpoint verifies:
+
+- Django application availability
+- Database connectivity
+- Cache read and write operations
+
+Healthy responses return HTTP 200.
+Unavailable dependencies return HTTP 503.
+
+### Structured Logging and Error Tracking
+
+Application requests are recorded using structured JSON logs.
+
+Monitoring records include:
+
+- Timestamp
+- Request identifier
+- HTTP method
+- Application route
+- HTTP status code
+- Request duration
+- Exception type when applicable
+
+Custom monitoring records exclude submitted form data,
+passwords, database credentials, and query strings.
+
+Production logs can be reviewed using:
+
+    sudo journalctl -u foodtrailer.service -n 50 --no-pager
+
+### Automated Production Monitoring
+
+GitHub Actions is configured to check production availability
+approximately every 15 minutes.
+
+Failed health checks create a GitHub issue alert.
+Existing open monitoring alerts are checked to reduce duplicates.
+
+Individual application errors are tracked in application logs.
+Automated alerts currently focus on production availability.
+
+### Internationalization
+
+The application supports English and partial Spanish localization
+through Django's internationalization framework.
+
+Users can select their preferred language through
+the shared navigation.
+
+Spanish translations cover common navigation labels,
+page headings, account controls, and application actions.
+
+Translation catalogs are stored under:
+
+    locale/es/LC_MESSAGES/
+
+Translation generation:
+
+    python scripts/setup_cp15_ui.py
+
+Some forms, dynamic messages, and FAQ responses remain in English.
+
+### Accessibility
+
+Accessibility improvements include:
+
+- Keyboard navigation
+- Visible keyboard focus indicators
+- Skip-to-content navigation
+- Accessible language selection
+- Reduced-motion support
+- Escape-key support for the help widget
+- Language identification for the English FAQ widget
+- Mobile layout improvements
+
+### Automated Accessibility Audits
+
+The project uses Playwright and axe-core to perform
+browser-based accessibility audits.
+
+Audited pages include:
+
+- Login
+- Business registration
+- Consultation request
+
+Audits run at desktop and mobile viewport sizes.
+
+GitHub Actions generates an accessibility-report.json artifact
+containing violations and horizontal overflow results.
+
+An automated audit does not establish full WCAG compliance.
+
+### Additional Automated Testing
+
+Checkpoint 15 introduces tests for:
+
+- Health endpoint availability
+- Cache failure handling
+- Request identifiers
+- HTTP method restrictions
+- English language support
+- Spanish language support
+- Language switching
+
+Final verification results are recorded after GitHub Actions
+completes successfully.
