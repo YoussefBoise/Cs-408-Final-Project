@@ -799,3 +799,143 @@ Aladdin's BMS is a full-stack business management application designed for food 
 The project demonstrates practical software engineering concepts through authentication, database management, role-based permissions, testing, issue tracking, version control, and cloud deployment.
 
 The CS 471 Individual Portfolio Project expands the application by incorporating additional professional development practices such as automated testing, continuous integration, code coverage, static analysis, architecture documentation, and structured development workflows.
+
+
+## Checkpoint 14 — Docker, Database Management and Security
+
+### Docker Environment
+
+The application supports a containerized development environment
+using Docker and Docker Compose.
+
+Services include:
+
+- Django with Python 3.14
+- PostgreSQL 16
+- Redis 7
+
+PostgreSQL uses a persistent Docker volume.
+Redis provides a separate cache database.
+
+### Docker Startup
+
+Copy the example environment configuration:
+
+    cp .env.docker.example .env.docker
+
+Replace the placeholder credentials with secure random values.
+
+Start the application:
+
+    docker compose --env-file .env.docker up --build -d
+
+View running containers:
+
+    docker compose --env-file .env.docker ps
+
+Local application:
+
+http://localhost:8000/
+
+Stop the containers:
+
+    docker compose --env-file .env.docker down
+
+### Development Container
+
+A VS Code DevContainer is provided under .devcontainer/.
+
+The development environment includes Python, project dependencies,
+Django, Ruff, Coverage.py, and recommended VS Code extensions.
+
+Verified with Python 3.14.10 and successful Django system checks.
+
+### Database Environments
+
+- Standalone development: SQLite
+- Docker development: PostgreSQL
+- Automated testing: Temporary test databases
+- GitHub Actions integration testing: PostgreSQL
+- Production: Separate PostgreSQL database on AWS EC2
+
+### Database Backups
+
+Create a timestamped PostgreSQL backup:
+
+    bash scripts/backup_db.sh
+
+Database backups are stored in the backups/ directory,
+which is excluded from version control.
+
+Verification completed:
+
+- Local PostgreSQL backup creation
+- Automated backup script
+- Restoration into a separate test database
+- Verification of 24 restored migration records
+- Production database backup
+- Production backup archive inspection
+
+### Redis Caching
+
+Django uses Redis when REDIS_URL is configured.
+
+Standalone development uses Django's local-memory cache.
+
+Redis connectivity and cache read/write operations were
+successfully verified inside Docker.
+
+### Security
+
+Security measures include:
+
+- HTTPS encryption using Let's Encrypt
+- HTTP-to-HTTPS redirection
+- Automatic certificate renewal
+- Secure session cookies
+- Secure CSRF cookies
+- Environment-based secret management
+- Non-root Docker application user
+- GitHub push protection
+- Dependabot dependency monitoring
+- CodeQL security scanning configuration
+- Private database backups
+- Restricted environment file permissions
+
+### Production Deployment
+
+Live application:
+
+https://34.221.130.61/
+
+Production runs on AWS EC2 using Ubuntu, Nginx,
+Gunicorn, Django, and PostgreSQL.
+
+Deployment command:
+
+    bash deploy/deploy.sh -h 34.221.130.61 -i RSA.pem
+
+The deployment script runs automated tests, applies migrations,
+collects static files, restarts Gunicorn, and verifies HTTPS.
+
+### Verification Results
+
+- 126 automated tests passed locally
+- 126 automated tests passed inside Docker
+- PostgreSQL connection verified
+- Redis cache verified
+- Database backup and restoration tested
+- DevContainer successfully launched
+- Django system checks passed
+- Database migrations verified
+- HTTPS deployment successful
+- Certificate renewal simulation successful
+
+### Remaining Security Limitations
+
+- HSTS subdomain and preload warnings remain because the
+  application uses an IP address rather than a domain.
+- Production SMTP configuration requires an email provider.
+- CodeQL workflow execution requires GitHub verification.
+- Operating system security updates remain pending.
+- Production backup restoration has not yet been tested.

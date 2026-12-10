@@ -26,4 +26,6 @@ Thumbs.db
 coverage.xml
 htmlcov/
 .ruff_cache/
-.pytest_cache/
+.pytest_cache/.env.docker
+.env.docker
+backups/

@@ -253,3 +253,104 @@ Aladdin's BMS demonstrates full-stack application development and software engin
 The project combines database design, authentication, authorization, automated testing, version control, issue tracking, cloud deployment, and software documentation.
 
 The goal is to create practical business management software while following professional software engineering development practices.
+
+
+## Checkpoint 14 — Containerized Architecture
+
+The application now supports Docker-based development
+with separate application, database, and cache services.
+
+### Docker Architecture
+
+```mermaid
+flowchart TD
+    A[Web Browser] --> B[Django Application]
+    B --> C[PostgreSQL 16]
+    B --> D[Redis 7 Cache]
+    C --> E[Persistent Docker Volume]
+    C --> F[Database Backup Script]
+    F --> G[Local Backup Storage]
+```
+
+### Production Architecture
+
+```mermaid
+flowchart TD
+    A[Web Browser] -->|HTTPS 443| B[Nginx]
+    B --> C[Gunicorn]
+    C --> D[Django Application]
+    D --> E[PostgreSQL]
+    F[Let's Encrypt] --> B
+    G[Certbot Renewal] --> F
+    E --> H[Production Backups]
+```
+
+### Development Environment
+
+The project supports three development options:
+
+- Standalone Python virtual environment
+- Docker Compose with PostgreSQL and Redis
+- VS Code DevContainer with SQLite
+
+Each environment uses separate database configuration.
+
+### Continuous Integration and Security
+
+```mermaid
+flowchart TD
+    A[Feature Branch] --> B[Pull Request]
+    B --> C[Automated Tests]
+    B --> D[Ruff Static Analysis]
+    B --> E[Coverage Reporting]
+    B --> F[PostgreSQL Integration Tests]
+    B --> G[CodeQL Security Analysis]
+    C --> H[Code Review]
+    D --> H
+    E --> H
+    F --> H
+    G --> H
+    H --> I[Main Branch]
+    I --> J[Manual EC2 Deployment]
+```
+
+Dependabot monitors Python packages, Docker images,
+and GitHub Actions dependencies.
+
+CodeQL is configured to analyze Python source code.
+Successful execution must be verified through GitHub Actions.
+
+### Database Reliability
+
+PostgreSQL database reliability is supported through:
+
+- Persistent Docker volumes
+- Timestamped database backups
+- Database restoration testing
+- Production backups before deployment
+- Restricted backup file permissions
+
+### Security Architecture
+
+Production security includes:
+
+- Let's Encrypt TLS certificates
+- Automatic certificate renewal
+- HTTPS redirection
+- Secure session and CSRF cookies
+- Django authentication and authorization
+- Business-specific data isolation
+- Environment-based credentials
+- GitHub secret push protection
+- Non-root Docker application execution
+
+### Current Infrastructure Limitations
+
+- Production uses an IP address instead of a domain name.
+- HSTS subdomain and preload protection are not applicable
+  to the current IP-based deployment.
+- Redis is verified in Docker but not configured in production.
+- Production deployment is manually initiated.
+- External SMTP delivery is not configured.
+- Production database backups are stored on the EC2 instance.
+- Off-site backups and scheduled database backups are future improvements.

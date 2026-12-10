@@ -1,0 +1,23 @@
+
+{
+  "name": "Aladdin's BMS Development",
+  "image": "mcr.microsoft.com/devcontainers/python:3.14-bookworm",
+  "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}",
+  "postCreateCommand": "python -m pip install -r requirements-dev.txt && python manage.py migrate --noinput",
+  "forwardPorts": [8000],
+  "containerEnv": {
+    "DJANGO_SECRET_KEY": "local-devcontainer-testing-only",
+    "DJANGO_DEBUG": "True",
+    "DJANGO_ALLOWED_HOSTS": "localhost,127.0.0.1",
+    "DB_NAME": ""
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python",
+        "ms-python.vscode-pylance",
+        "charliermarsh.ruff"
+      ]
+    }
+  }
+}
